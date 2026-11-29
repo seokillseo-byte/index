@@ -325,3 +325,12 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Latest branch head: `80f24c3bdb1f56e21c0d29245e45b460d76698db`; PR #6 is open and unmerged, with GitHub reporting `mergeable=false`. Branch is 534 commits ahead and 1 behind `main`.
 - Re-fetched the secure provisioner and ACL mock after the newline correction. The mock now returns a real newline for ACL-list output; ACL lookup compares the requested host and ACL creation stores wildcard host. The restricted-host fixture asserts a separate wildcard grant is created.
 - CI remains unconfirmed because available workflow-run and combined-status lookups returned no entries. No local shell tests or live broker checks were run.
+
+
+## 2026-11-29 — Release and operations gate reconciliation
+
+- Current GitHub branch head: `16bdb9536e19604ebecd4867fdba071e43297bac`; PR #6 is open, unmerged and GitHub reports `mergeable=false`. The branch is 537 commits ahead and 1 behind `main` (diverged). No rebase, merge, deployment or secret change was performed.
+- CI #504 passed on `ca792c682122fe293084db49bd17facadce7534f`, including Node, database and crawler jobs after repairing the secure Compose mock invocation. This is the latest explicitly evidenced pass in the reviewed changelog; workflow-run and combined-status lookups for current HEAD returned empty arrays. Therefore CI for `16bdb953...` is unconfirmed, not passed.
+- Reviewed the current CI workflow: it has pull-request and feature-branch push triggers plus manual dispatch; Node job runs typecheck/build/Jest, Redis service integration, YAML/Compose and Redpanda mocks, backup/restore mocks and shell syntax; crawler job runs Go race/vet; database job applies migrations and tenant/auth regression SQL.
+- Reconciled release gates: live Redpanda v26.3.1 CLI/user-list schema and TLS/SCRAM/ACL allow/deny checks; service restart/recovery and cold-copy volume upgrade/rollback; PostgreSQL off-site backup/key retrieval/restore drill; non-production queue capacity/backpressure/failure recovery; Google/Bing provider-account E2E; deployed Redis outage test; observability/alert delivery; independent security/dependency review; production VPS/HTTPS/DNS only after approval.
+- Existing docs and mocks are preparation/static coverage only. No live broker, VPS, PostgreSQL restore target, provider credentials, benchmark hardware or alert receiver was accessed. No production readiness or 1M URLs/day claim is made.
