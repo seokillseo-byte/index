@@ -436,3 +436,11 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [ ] Validate production VPS, HTTPS and DNS only after all preceding gates and explicit approval.
 - [ ] Prove 1,000,000 URLs/day only through measured end-to-end capacity; this target remains unverified.
 - No live infrastructure, credentials, certificates, off-site storage, restore target, provider account or production system was accessed for CI #560.
+
+
+## 2026-11-29 — Redpanda test maintenance checkpoint
+
+- [x] Replace duplicated nested mode-formatting condition in secure Compose mock with a shared integer/octal and string-mode normalization helper.
+- [x] Reuse the same normalization for broker and provisioner secret-mode assertions.
+- [ ] Confirm GitHub Actions CI on the resulting branch HEAD; source edits are not treated as executed tests.
+- [ ] Keep live Redpanda CLI/TLS/SCRAM/ACL/recovery, backup/restore, capacity, provider E2E, Redis outage and alert-delivery gates open until run against approved non-production infrastructure.
