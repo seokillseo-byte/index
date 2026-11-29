@@ -219,3 +219,8 @@ Compatibility reminder: the parser's `USER MECHANISM` header and two-column reco
 ### CI regression follow-up
 
 CI #502/#503 failed in the secure Compose mock because the Ruby validator was invoked without its required merged-YAML filename argument. This was fixed by passing the generated `$TMP/compose.merged.yml` path. CI #504 passed all three jobs, including the repaired Compose validator and secure provisioning mocks. This is CI validation of the compose/test fixture, not a live Redpanda startup or TLS/SCRAM/ACL test.
+
+
+### ACL idempotency host matching
+
+When checking whether an application ACL already exists, the secure provisioner filters `rpk security acl list` with `--allow-host "*"` as well as the exact principal, operation and resource. This avoids treating a grant restricted to one client host as equivalent to the wildcard-host grant created by the provisioner. The mock CLI rejects ACL lookups that omit the wildcard-host filter. Review the live ACL export for unexpected host restrictions and wildcard grants during the non-production verification; the mock does not replace that live check.
