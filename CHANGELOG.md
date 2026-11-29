@@ -426,3 +426,9 @@
 
 - Extended the Redpanda provisioning mock to represent ACL host values and verify that a host-restricted grant does not satisfy the wildcard-host ACL lookup; a separate wildcard-host grant must be provisioned.
 - Live broker ACL export/host matching and CI on this checkpoint remain outstanding.
+
+
+## 2026-11-29 — ACL host-filter regression checkpoint
+
+- Extended the Redpanda provisioning mock with host-aware ACL records, wildcard-host ACL creation, and a scenario where a host-restricted grant must not satisfy the wildcard-host lookup.
+- Latest code checkpoint: `7be963dc79bea647f106b7c13226d9a0ac31d113`. CI execution remains unconfirmed; real Redpanda ACL host matching remains an environment-dependent release gate.
