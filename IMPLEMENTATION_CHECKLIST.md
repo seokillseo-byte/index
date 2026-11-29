@@ -240,3 +240,11 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [ ] Confirm CI execution/result for the latest checkpoint `c2f530c5b8e5888902add0670d6480b14a68d88e`.
 - [ ] Execute the secure overlay on disposable non-production infrastructure and verify real TLS/SCRAM authentication plus positive/negative ACL behavior.
 - [ ] Verify service restart/recovery and perform the separate cold-copy data-volume upgrade/rollback rehearsal.
+
+
+## SCRAM mock fixture correction (2026-11-29)
+
+- [x] Update negative-path user-fixture removal to match the username field after recording the SCRAM mechanism.
+- [x] Restore service-principal fixtures with the expected `SCRAM-SHA-512` record format.
+- [ ] Confirm CI execution on the corrected latest checkpoint.
+- [ ] Run live non-production Redpanda TLS/SCRAM/ACL and recovery validation.
