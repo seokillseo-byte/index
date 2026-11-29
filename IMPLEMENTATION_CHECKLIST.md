@@ -284,3 +284,8 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - Reviewed the upstream `rpk security user list` reference: it documents supported formats but does not specify the exact `--format text` columns consumed by the new existing-principal mechanism check.
 - The mock test currently models `USER MECHANISM` with username in column 1 and mechanism in column 2. This proves the script's intended branch behavior only; it does not prove the pinned v26.3.1 CLI emits that schema.
 - Keep provisioning fail-closed. Before non-production rollout, capture the actual CLI output from a disposable v26.3.1 broker and confirm the parser. If the output differs, revise parser and regression fixture together, then run CI. Do not treat live idempotency as verified yet.
+
+
+- [x] Make secure Redpanda user provisioning fail closed when `rpk security user list --format text` has an unexpected header or malformed row; add mock rejection coverage for both cases.
+- [ ] Capture and verify the actual user-list output from the pinned Redpanda v26.3.1 CLI on a disposable non-production broker before relying on the parser.
+- [ ] Confirm CI for the latest source and documentation checkpoint; the available workflow/status wrapper may not expose push-triggered runs.
