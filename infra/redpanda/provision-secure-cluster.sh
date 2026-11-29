@@ -44,7 +44,8 @@ ensure_acl() {
     cluster) existing="$(rpk security acl list --allow-principal "$principal" --cluster --operation "$operation" --format text)" ;;
     *) echo "Unsupported ACL resource type: $resource_type" >&2; exit 1 ;;
   esac
-  if printf '%s\n' "$existing" | grep -Fq "$principal"; then return 0; fi
+  expected="$principal|$operation|$resource_type|$resource"
+  if printf '%s\n' "$existing" | grep -Fq "$expected"; then return 0; fi
   case "$resource_type" in
     topic) rpk security acl create --allow-principal "$principal" --operation "$operation" --topic "$resource" ;;
     group) rpk security acl create --allow-principal "$principal" --operation "$operation" --group "$resource" ;;
