@@ -375,3 +375,10 @@ Next: provision actual non-production certificates and secret files, bring up th
 - This confirms repository CI only. It does not prove a live Redpanda v26.3.1 CLI schema, TLS/SCRAM/ACL behavior, volume upgrade/rollback, off-site backup/restore, dedicated queue capacity, provider E2E, deployed Redis outage recovery or alert delivery.
 - PR #6 remains OPEN, unmerged and `mergeable=false`; at the verified comparison it was 561 commits ahead and 1 behind `main`. No merge/rebase/deployment/secrets change was performed.
 - No evidence currently proves 1,000,000 URLs/day. Keep production release blocked on the outstanding gates below.
+
+
+## 2026-11-29 — Redpanda secret-mode test maintenance
+
+- Simplified the secure Compose mock's secret-mode normalization into one shared helper. Integer YAML modes are formatted as four-digit octal; string modes are padded consistently. Removed an accidental repeated nested ternary from the broker secret-mount assertion and reused the same helper for provisioner assertions.
+- This is test-maintenance only; broker configuration, secret mappings, ACL policy and runtime behavior are unchanged.
+- GitHub source was reviewed on `feature/provider-job-engine`; the mock source was updated through the GitHub contents API. No local shell/test execution or live broker validation is claimed. CI for the resulting commit remains to be confirmed.
