@@ -233,6 +233,14 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [ ] Rehearse restart/recovery and disposable cold-copy volume upgrade/rollback.
 
 
+## Literal ACL lookup hardening (2026-11-29)
+
+- [x] Secure provisioner explicitly filters existing topic/group ACL lookups to literal resource patterns rather than the `any` default.
+- [x] Mock test rejects topic/group ACL lookup without `--resource-pattern-type literal`.
+- [ ] Confirm CI on the latest code and documentation checkpoint.
+- [ ] Inspect live ACL export on disposable Redpanda v26.3.1 and verify no unintended prefix/wildcard grants.
+
+
 ## Live Redpanda deny-test matrix preparation (2026-11-29)
 
 - [x] Document explicit denied cross-topic reads/writes and cross-consumer-group access that must be verified with application credentials.
