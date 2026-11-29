@@ -167,3 +167,10 @@ Next: provision actual non-production certificates and secret files, bring up th
 ## 2026-11-29 — Compose-safe explicit certificate preflight
 - Replaced the startup certificate loop's shell-variable expansion with five explicit `test -r` and `test -s` checks. This avoids Compose interpolating an unescaped `$file` variable before the container shell runs while preserving readable/non-empty checks for every certificate path.
 - Updated the merged-Compose regression assertion to match the explicit checks. Source was re-fetched from the branch; no local shell/Compose execution or CI pass is claimed.
+
+
+## 2026-11-29 — Secure Redpanda bootstrap identity consistency guard
+
+- Hardened the secure Compose overlay so first-start bootstrap refuses a `REDPANDA_ADMIN_USER` value that does not match the superuser declared by `.bootstrap.yaml.example` (`index-assist-admin`). This prevents a configuration mismatch where bootstrap could create one identity while the Admin healthcheck/provisioner expects another.
+- Added merged-Compose regression assertions for the bootstrap Admin API authentication flag, declared superuser and runtime identity guard.
+- This remains static/mock validation only; CI execution on the new checkpoint and live broker validation are still outstanding.
