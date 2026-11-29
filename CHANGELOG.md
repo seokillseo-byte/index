@@ -405,3 +405,11 @@
 - Diagnosed #502/#503 from GitHub Actions job logs: Ruby's `ARGV.fetch(0)` failed because the merged Compose YAML path was not passed to the validator.
 - Updated `infra/redpanda/tests/compose-secure-config-mock.sh` to pass `$TMP/compose.merged.yml` explicitly.
 - CI #504 passed all Node, database and crawler jobs on `ca792c682122fe293084db49bd17facadce7534f`. No live broker validation is implied.
+
+
+## 2026-11-29 — Require literal ACL matching during Redpanda provisioning
+
+- Fixed secure provisioner ACL idempotency checks to explicitly use `--resource-pattern-type literal` for topic/group lookups; Redpanda's CLI defaults to `any`, which may match prefixed ACLs.
+- Added mock enforcement that rejects topic/group ACL lookups without the literal filter.
+- Documented the exact-match requirement and retained live ACL export/prefix-grant inspection as a non-production release gate.
+- CI execution on the resulting checkpoint and live broker validation are not yet confirmed.
