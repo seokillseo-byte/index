@@ -24,7 +24,18 @@ case "$1 $2 $3" in
     cat "$MOCK_USERS"
     ;;
   "security user create")
-    printf '%s\n' "$4" >> "$MOCK_USERS"
+    username="$4"
+    password=""
+    mechanism=""
+    while (($#)); do
+      case "$1" in
+        --password) password="$2"; shift 2 ;;
+        --mechanism) mechanism="$2"; shift 2 ;;
+        *) shift ;;
+      esac
+    done
+    [[ -n "$username" && -n "$password" && "$mechanism" == "SCRAM-SHA-512" ]]
+    printf '%s\n' "$username" >> "$MOCK_USERS"
     ;;
   "security acl list")
     principal=''; resource_type=''; resource=''; operation=''
