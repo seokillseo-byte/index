@@ -244,3 +244,6 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Latest branch head: `a8aad77643fdb17c72967d1b46a7fb679fbe2ab6`; PR #6 remains open, unmerged and GitHub reports `mergeable=false`. Branch comparison: 478 commits ahead and 1 behind `main`.
 - The user-list parser rejects empty output, an unexpected header and malformed rows before creating service principals. Matching mock regression cases are present.
 - Latest workflow/status lookup returned no runs/statuses. Do not treat CI as passed. Actual Redpanda v26.3.1 CLI output and live TLS/SCRAM/ACL validation remain environment-dependent release gates.
+
+
+- Additional hardening: duplicate principal rows in the user-list output are rejected as ambiguous; a mock regression covers this case. This remains parser/fixture validation only, not live CLI compatibility evidence.
