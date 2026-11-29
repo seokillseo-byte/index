@@ -219,3 +219,8 @@ Next: provision actual non-production certificates and secret files, bring up th
 - GitHub reports PR #6 OPEN, unmerged and `mergeable=false`. Compare against `main`: 453 commits ahead, 1 behind (diverged).
 - The available commit workflow-run and combined-status lookups returned empty results for this PR head. CI is **unconfirmed**, not passed.
 - No local shell/test execution, live broker, VPS, credentials, certificate, persistent volume, merge, rebase or production deployment was performed.
+
+## 2026-11-29 — Redpanda existing-principal mechanism guard
+- Fixed a provisioning idempotency gap: existing service usernames are now reusable only when their reported mechanism is `SCRAM-SHA-512`; a same-name principal with another mechanism causes a fail-closed error.
+- Added a mock negative-path regression for an existing `PLAIN` crawler principal. The fixture restores the expected SCRAM record before the final no-mutation checks.
+- This is source-level hardening only. The mock test has not been executed locally in this environment, latest CI remains unconfirmed, and live `rpk` output/ACL enforcement is still a non-production release gate.
