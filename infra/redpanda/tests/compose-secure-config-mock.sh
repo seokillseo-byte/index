@@ -146,5 +146,5 @@ ruby -e '
     source_file = declared_secrets.fetch(name).fetch("file")
     abort "secret file mapping missing or incorrect: #{name}" unless source_file.end_with?(suffix)
   end
-'
+' "$TMP/compose.merged.yml"
 echo 'Secure Redpanda Compose merge and runtime topology validation passed'
