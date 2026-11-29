@@ -35,7 +35,7 @@ case "$1 $2 $3" in
       esac
     done
     [[ -n "$username" && -n "$password" && "$mechanism" == "SCRAM-SHA-512" ]]
-    printf '%s\n' "$username" >> "$MOCK_USERS"
+    printf '%s %s\n' "$username" "$mechanism" >> "$MOCK_USERS"
     ;;
   "security acl list")
     principal=''; resource_type=''; resource=''; operation=''
@@ -96,6 +96,28 @@ bash "$ROOT/infra/redpanda/provision-secure-cluster.sh"
 [[ "$(wc -l < "$MOCK_TOPICS")" -eq 2 ]]
 [[ "$(wc -l < "$MOCK_USERS")" -eq 3 ]]
 [[ "$(wc -l < "$MOCK_ACLS")" -eq 11 ]]
+
+cat > "$TMP/expected-users" <<'EOF'
+index-assist-crawler SCRAM-SHA-512
+index-assist-outbox SCRAM-SHA-512
+index-assist-provider SCRAM-SHA-512
+EOF
+diff -u <(sort "$MOCK_USERS") "$TMP/expected-users"
+
+cat > "$TMP/expected-acls" <<'EOF'
+User:index-assist-crawler|describe|topic|url.ingestion
+User:index-assist-crawler|read|group|index-assist-crawler-v1
+User:index-assist-crawler|read|topic|url.ingestion
+User:index-assist-outbox|describe|topic|provider.jobs
+User:index-assist-outbox|describe|topic|url.ingestion
+User:index-assist-outbox|idempotentwrite|cluster|kafka-cluster
+User:index-assist-outbox|write|topic|provider.jobs
+User:index-assist-outbox|write|topic|url.ingestion
+User:index-assist-provider|describe|topic|provider.jobs
+User:index-assist-provider|read|group|index-assist-provider-v1
+User:index-assist-provider|read|topic|provider.jobs
+EOF
+diff -u <(sort "$MOCK_ACLS") "$TMP/expected-acls"
 
 # Re-running after a successful/partial provision does not duplicate users, topics or ACLs.
 bash "$ROOT/infra/redpanda/provision-secure-cluster.sh"
