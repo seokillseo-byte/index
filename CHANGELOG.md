@@ -333,3 +333,10 @@
 - Added an exact 11-tuple ACL matrix assertion for principal, operation, resource type and resource, catching missing or over-broad ACLs that an entry-count-only test could miss.
 - Kept the existing repeat-safe re-run and invalid-configuration/no-mutation coverage.
 - No live Redpanda broker or production credentials were accessed; CI execution on the new checkpoint and runtime TLS/SCRAM/ACL enforcement remain outstanding.
+
+
+## 2026-11-29 — Latest secure Redpanda verification checkpoint
+
+- Branch head is `c2f530c5b8e5888902add0670d6480b14a68d88e`; PR #6 remains open/unmerged and GitHub reports `mergeable=false`.
+- The exact user/ACL matrix mock coverage is complete. Latest CI execution is not confirmed by the available workflow/status lookup.
+- Runtime Redpanda TLS/SCRAM/ACL validation, restart/recovery and cold-copy volume upgrade/rollback remain the next environment-dependent gates.
