@@ -175,3 +175,9 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Added merged-Compose regression assertions for the bootstrap Admin API authentication flag, declared superuser and runtime identity guard.
 - This remains static/mock validation only; CI execution on the new checkpoint and live broker validation are still outstanding.
 \n\n## 2026-11-29 — Secure Redpanda provisioning mock coverage refinement\n\n- Strengthened the secure provisioning mock so SCRAM user creation is accepted only when a non-empty password and the required SCRAM-SHA-512 mechanism are supplied. This validates the command contract without exposing or requiring real credentials.\n- Existing topic/user/ACL repeatability and invalid TLS/SASL/secret-file rejection checks remain in place.\n- No live Redpanda broker or production secret was accessed; runtime TLS/SCRAM/ACL validation remains an environment gate.\n
+
+## 2026-11-29 — Secure Redpanda ACL matrix regression coverage
+
+- Strengthened `infra/redpanda/tests/provision-secure-cluster-mock.sh` so the mock now records the SCRAM mechanism used for each created application principal and compares the resulting three-user set against the expected SCRAM-SHA-512 identities.
+- Added an exact expected ACL-set comparison covering all 11 least-privilege ACL tuples, in addition to the existing count and repeat-run checks. This catches missing, extra or incorrectly scoped ACLs rather than only verifying that 11 entries were produced.
+- This remains static/mock validation. No live Redpanda broker, TLS/SCRAM handshake, denied-access test, restart/recovery test or volume migration was executed. CI execution on this new checkpoint remains to be confirmed.
