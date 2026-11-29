@@ -233,6 +233,14 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [ ] Rehearse restart/recovery and disposable cold-copy volume upgrade/rollback.
 
 
+## ACL wildcard-host idempotency hardening (2026-11-29)
+
+- [x] Secure provisioner ACL list checks require `--allow-host "*"` for topic, group and cluster grants.
+- [x] Mock rejects ACL lookup without wildcard-host filter; existing literal-pattern assertion remains.
+- [ ] Confirm CI on the latest code/documentation checkpoint.
+- [ ] Validate real ACL host fields and expected allow/deny behavior on disposable Redpanda v26.3.1.
+
+
 ## Literal ACL lookup hardening (2026-11-29)
 
 - [x] Secure provisioner explicitly filters existing topic/group ACL lookups to literal resource patterns rather than the `any` default.
