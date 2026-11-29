@@ -493,3 +493,9 @@
 - CI does not establish live Redpanda CLI/parser compatibility, TLS/SCRAM/ACL enforcement, broker recovery, volume upgrade/rollback, off-site backup/restore, dedicated queue capacity, provider E2E, deployed Redis outage recovery, monitoring/alert delivery or independent security sign-off.
 - PR #6 remains open, unmerged and `mergeable=false`; no merge, rebase, production deployment, secrets change or destructive operation was performed.
 - The 1,000,000 URLs/day target remains unproven pending measured end-to-end capacity.
+
+
+## 2026-11-29 — Redpanda test maintenance
+
+- Refactored secure Compose mock secret-mode normalization into a shared helper for integer and string YAML representations. This removes redundant nested conditions without changing tested broker/provisioner settings.
+- CI and live broker behavior remain unverified for this checkpoint; no local tests or live infrastructure were run.
