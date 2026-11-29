@@ -312,3 +312,9 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Re-fetched the mock after the final edit and confirmed it stores wildcard host on ACL creation and uses the requested host filter for lookups. This is source inspection, not test execution.
 - Latest branch head: `7be963dc79bea647f106b7c13226d9a0ac31d113`; PR #6 remains open, unmerged and mergeable=false. Compare reports 526 commits ahead and 1 behind main.
 - Latest CI is unconfirmed: the available PR workflow-run and combined-status lookups returned no entries. No local shell test or live Redpanda broker test was run.
+
+
+## 2026-11-29 — ACL mock output formatting correction
+
+- Corrected an over-escaped newline in the mock `rpk security acl list` response. The fixture now emits a real newline instead of a literal backslash-n sequence, keeping simulated CLI output faithful to the other mock commands.
+- Source re-fetch confirms the corrected format string. This is static inspection only; no local shell execution or CI pass is claimed.
