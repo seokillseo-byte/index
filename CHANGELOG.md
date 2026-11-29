@@ -437,3 +437,9 @@
 ## 2026-11-29 — Correct ACL mock CLI output formatting
 
 - Fixed an over-escaped newline in the Redpanda ACL-list mock response so it emits a real line terminator. Latest CI validation remains outstanding.
+
+
+## 2026-11-29 — Final ACL mock checkpoint refresh
+
+- Latest code/documentation checkpoint: `80f24c3bdb1f56e21c0d29245e45b460d76698db`; PR #6 remains open/unmerged/not mergeable, 534 ahead and 1 behind main.
+- CI on this checkpoint remains unconfirmed. No local tests or live Redpanda broker validation are claimed.
