@@ -324,3 +324,11 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 
 - [x] Fix secure Compose mock validator invocation by passing the merged Compose YAML path to Ruby; CI #504 passed all three jobs on `ca792c682122fe293084db49bd17facadce7534f`.
 - [ ] Confirm actual Redpanda v26.3.1 CLI text output and run live non-production TLS/SCRAM/ACL tests.
+
+
+## ACL host-restricted grant regression (2026-11-29)
+
+- [x] Extend the Redpanda ACL mock records with an explicit host field.
+- [x] Seed a host-restricted ACL and verify provisioning adds a separate wildcard-host grant instead of accepting the restricted grant as equivalent.
+- [ ] Confirm this regression in GitHub Actions on the resulting branch checkpoint.
+- [ ] Validate host-filter behavior and full ACL export against a disposable Redpanda v26.3.1 broker.
