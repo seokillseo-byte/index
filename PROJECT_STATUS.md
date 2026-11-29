@@ -304,3 +304,11 @@ Next: provision actual non-production certificates and secret files, bring up th
 
 - Extended the secure Redpanda mock ACL model to include the host dimension and added a regression scenario where a host-restricted grant must not satisfy a wildcard-host lookup; provisioning must add a separate wildcard-host grant.
 - This is source-level mock coverage only. Latest CI execution and real v26.3.1 ACL host-filter semantics remain unconfirmed; no live broker was accessed.
+
+
+## 2026-11-29 — ACL host-filter regression checkpoint
+
+- Added a host-aware ACL mock fixture and regression scenario proving that a host-restricted grant is not accepted as equivalent to a wildcard-host grant; the provisioner must add a distinct wildcard-host ACL.
+- Re-fetched the mock after the final edit and confirmed it stores wildcard host on ACL creation and uses the requested host filter for lookups. This is source inspection, not test execution.
+- Latest branch head: `7be963dc79bea647f106b7c13226d9a0ac31d113`; PR #6 remains open, unmerged and mergeable=false. Compare reports 526 commits ahead and 1 behind main.
+- Latest CI is unconfirmed: the available PR workflow-run and combined-status lookups returned no entries. No local shell test or live Redpanda broker test was run.
