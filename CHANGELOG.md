@@ -420,3 +420,9 @@
 - Hardened secure provisioner ACL existence checks to require `--allow-host "*"` for topic, group and cluster resources, so a host-restricted grant cannot satisfy the wildcard-host access expected by the applications.
 - Added mock enforcement for the wildcard-host filter while retaining literal topic/group pattern enforcement.
 - Updated Kafka security runbook, project status and implementation checklist. CI on this checkpoint and live Redpanda ACL host/deny validation remain unconfirmed.
+
+
+## 2026-11-29 — Test host-restricted ACL idempotency behavior
+
+- Extended the Redpanda provisioning mock to represent ACL host values and verify that a host-restricted grant does not satisfy the wildcard-host ACL lookup; a separate wildcard-host grant must be provisioned.
+- Live broker ACL export/host matching and CI on this checkpoint remain outstanding.
