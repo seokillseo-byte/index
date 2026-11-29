@@ -222,3 +222,12 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [x] Secure Compose merged-config test asserts bootstrap Admin API authentication, superuser identity and runtime guard.
 - [ ] Execute the secure overlay against a disposable non-production Redpanda v26.3.1 broker and verify authenticated bootstrap/healthcheck/provisioning behavior.
 \n\n## Secure Redpanda provisioning command coverage\n\n- [x] Provisioning mock verifies SCRAM user creation includes a non-empty password and SCRAM-SHA-512 mechanism.\n- [x] Provisioning mock retains repeat-safe topic/user/ACL coverage and invalid TLS/SASL/secret rejection.\n- [ ] Run the provisioning script against a disposable non-production Redpanda v26.3.1 broker and verify real TLS/SCRAM/ACL behavior.\n
+
+## Secure Redpanda ACL matrix regression coverage (2026-11-29)
+
+- [x] Record the SCRAM mechanism in the provisioning mock and assert all three application principals use SCRAM-SHA-512.
+- [x] Compare the complete 11-entry mock ACL set against the documented least-privilege matrix, not only the entry count.
+- [x] Preserve repeat-run/idempotency checks after the exact user/ACL assertions.
+- [ ] Confirm CI execution on the latest branch checkpoint.
+- [ ] Run the real non-production TLS/SCRAM/positive-negative ACL test plan, including denied cross-topic/group access and wrong credential/CA cases.
+- [ ] Rehearse restart/recovery and disposable cold-copy volume upgrade/rollback.
