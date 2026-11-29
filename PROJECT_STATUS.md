@@ -266,3 +266,11 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Mock parser coverage now distinguishes empty output, missing header, unexpected header name, malformed row, and duplicate principal rows with conflicting mechanisms. Source comment explicitly identifies the schema as fixture-defined, not upstream-confirmed.
 - PR #6 remains open and unmerged; GitHub reports mergeable=false, 496 commits ahead and 1 behind main. Workflow/status lookup for this head returned no entries; CI is unconfirmed.
 - Actual CLI output from Redpanda v26.3.1 and all live broker checks remain outstanding. No broker or VPS was accessed.
+
+
+## Current working checkpoint — 2026-11-29
+
+- Expanded Redpanda parser fixture rejects empty output, missing/wrong headers, malformed rows and duplicate principal rows with conflicting mechanisms. The source and runbook explicitly avoid claiming that the fixture schema is an upstream CLI contract.
+- Latest PR head is recorded by GitHub; the available workflow-run and combined-status queries returned no entries for the current checkpoint. CI is therefore unconfirmed, not passed.
+- PR #6 remains open/unmerged and mergeable=false; current comparison is 500 commits ahead and 1 behind main. No merge, rebase, deployment or secrets change was performed.
+- Actual Redpanda v26.3.1 CLI output, live TLS/SCRAM/ACL checks, restart/upgrade rehearsal and PostgreSQL restore drill remain outstanding.
