@@ -51,10 +51,11 @@ case "$1 $2 $3" in
     printf '%s %s\n' "$username" "$mechanism" >> "$MOCK_USERS"
     ;;
   "security acl list")
-    principal=''; resource_type=''; resource=''; operation=''; pattern_type=''
+    principal=''; host_filter=''; resource_type=''; resource=''; operation=''; pattern_type=''
     while (($#)); do
       case "$1" in
         --allow-principal) principal="$2"; shift 2 ;;
+        --allow-host) host_filter="$2"; shift 2 ;;
         --topic) resource_type=topic; resource="$2"; shift 2 ;;
         --group) resource_type=group; resource="$2"; shift 2 ;;
         --cluster) resource_type=cluster; resource=kafka-cluster; shift ;;
@@ -63,6 +64,10 @@ case "$1 $2 $3" in
         *) shift ;;
       esac
     done
+    if [[ "$host_filter" != "*" ]]; then
+      echo "ACL lookup must require wildcard host matching" >&2
+      exit 3
+    fi
     if [[ "$resource_type" != cluster && "$pattern_type" != literal ]]; then
       echo "topic/group ACL lookup must require literal resource matching" >&2
       exit 3
