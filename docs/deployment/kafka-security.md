@@ -58,6 +58,8 @@ The example keeps the Admin API loopback-only and enables TLS. If remote adminis
 
 ### Provision Kafka principals and ACLs
 
+The secure provisioner explicitly passes `--resource-pattern-type literal` when checking existing topic/group ACLs. `rpk security acl list` otherwise defaults to `any`, which can match prefixed ACLs as well as exact-name ACLs; accepting a prefix match as proof of an exact grant could leave the intended literal ACL absent and mask broader existing permissions. Keep the exact literal check and review the complete live ACL export for unexpected prefix or wildcard grants during non-production validation.
+
 Create the initial SCRAM superuser before enabling authorization to avoid locking out administration. Use `rpk security user create` with `--mechanism SCRAM-SHA-512`, then create each application principal and its topic/group ACLs using `rpk security acl create`. The superuser is for provisioning only, never application traffic.
 
 The base development Compose profile still uses a plaintext v24.3.7 broker. Its topic-init job has been changed to run in the broker network namespace and call the shared provisioning script. When the secure overlay is applied, that same job is overridden to use TLS, SCRAM-SHA-512 and the bootstrap administrator credentials read from a protected secret file. It creates only the two existing topics (url.ingestion and provider.jobs), and is repeat-safe if they already exist.
