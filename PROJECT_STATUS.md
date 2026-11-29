@@ -274,3 +274,11 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Latest PR head is recorded by GitHub; the available workflow-run and combined-status queries returned no entries for the current checkpoint. CI is therefore unconfirmed, not passed.
 - PR #6 remains open/unmerged and mergeable=false; current comparison is 500 commits ahead and 1 behind main. No merge, rebase, deployment or secrets change was performed.
 - Actual Redpanda v26.3.1 CLI output, live TLS/SCRAM/ACL checks, restart/upgrade rehearsal and PostgreSQL restore drill remain outstanding.
+
+
+## 2026-11-29 — Compose validation CI repair
+
+- Inspected failed CI runs #502/#503 and job logs. Node/database/crawler jobs had otherwise passed; the Node job failed only in `infra/redpanda/tests/compose-secure-config-mock.sh` because the Ruby validator called `YAML.load_file(ARGV.fetch(0))` without receiving the merged Compose file path.
+- Fixed the test invocation to pass `$TMP/compose.merged.yml` as the Ruby script argument.
+- CI #504 passed on `ca792c682122fe293084db49bd17facadce7534f`: Node, database and crawler jobs all succeeded. Node included shell syntax, backup/restore mocks, Redpanda topic/security mocks and the repaired secure Compose validation.
+- PR #6 remains open/unmerged and mergeable=false; branch is 505 commits ahead and 1 behind main. No merge, rebase, deployment, secret change or live broker operation.
