@@ -286,6 +286,6 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - Keep provisioning fail-closed. Before non-production rollout, capture the actual CLI output from a disposable v26.3.1 broker and confirm the parser. If the output differs, revise parser and regression fixture together, then run CI. Do not treat live idempotency as verified yet.
 
 
-- [x] Make secure Redpanda user provisioning fail closed when `rpk security user list --format text` has an unexpected header or malformed row; add mock rejection coverage for both cases.
+- [x] Make secure Redpanda user provisioning fail closed when `rpk security user list --format text` has an empty output, an unexpected header or malformed row; add mock rejection coverage for both cases.
 - [ ] Capture and verify the actual user-list output from the pinned Redpanda v26.3.1 CLI on a disposable non-production broker before relying on the parser.
 - [ ] Confirm CI for the latest source and documentation checkpoint; the available workflow/status wrapper may not expose push-triggered runs.
