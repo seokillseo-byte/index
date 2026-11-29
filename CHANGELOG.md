@@ -367,3 +367,9 @@
 - Hardened the secure provisioner to require the expected user-list header and exactly two fields per non-empty row before checking existing service principals. Unknown output aborts before user creation.
 - Added mock regressions for empty output, missing headers and malformed rows. This closes a source-level fail-open gap but does not verify the real CLI text schema.
 - CI on the resulting branch head and non-production Redpanda v26.3.1 compatibility validation remain outstanding.
+
+
+## 2026-11-29 — Redpanda user-list parser checkpoint
+
+- Completed fail-closed handling and mock coverage for empty output, missing/unknown header and malformed records; reconciled runbook, status, checklist and changelog.
+- Final documentation checkpoint: `a8aad77643fdb17c72967d1b46a7fb679fbe2ab6`. GitHub reports PR #6 open/unmerged/not mergeable, 478 ahead and 1 behind main. Available workflow/status lookup returned no entries; CI is unconfirmed.
