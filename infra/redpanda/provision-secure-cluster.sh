@@ -57,8 +57,8 @@ ensure_acl() {
   resource_type="$3"
   resource="$4"
   case "$resource_type" in
-    topic) existing="$(rpk security acl list --allow-principal "$principal" --topic "$resource" --operation "$operation" --format text)" ;;
-    group) existing="$(rpk security acl list --allow-principal "$principal" --group "$resource" --operation "$operation" --format text)" ;;
+    topic) existing="$(rpk security acl list --allow-principal "$principal" --topic "$resource" --resource-pattern-type literal --operation "$operation" --format text)" ;;
+    group) existing="$(rpk security acl list --allow-principal "$principal" --group "$resource" --resource-pattern-type literal --operation "$operation" --format text)" ;;
     cluster) existing="$(rpk security acl list --allow-principal "$principal" --cluster --operation "$operation" --format text)" ;;
     *) echo "Unsupported ACL resource type: $resource_type" >&2; exit 1 ;;
   esac
