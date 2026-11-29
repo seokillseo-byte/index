@@ -29,6 +29,7 @@ ensure_user() {
     NR == 1 { if (NF != 2 || $1 != "USER" || $2 != "MECHANISM") exit 2; next }
     NF == 0 { next }
     NF != 2 { exit 2 }
+    seen[$1]++ { exit 2 }
     { print $1 "|" $2 }
     END { if (NR == 0) exit 2 }
   ')"; then
