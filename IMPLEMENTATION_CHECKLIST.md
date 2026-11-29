@@ -305,3 +305,6 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 
 - [ ] Confirm a passing CI run for the current branch head; latest workflow/status lookup returned no entries.
 - [ ] Capture the actual user-list text output from pinned Redpanda v26.3.1 on disposable non-production infrastructure; reconcile the parser only against that evidence.
+
+- [x] Fix secure Compose mock validator invocation by passing the merged Compose YAML path to Ruby; CI #504 passed all three jobs on `ca792c682122fe293084db49bd17facadce7534f`.
+- [ ] Confirm actual Redpanda v26.3.1 CLI text output and run live non-production TLS/SCRAM/ACL tests.
