@@ -371,3 +371,13 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [ ] Complete independent security/dependency review and document sign-off.
 - [ ] Validate production VPS, HTTPS and DNS only after all prior gates and explicit release approval.
 - [ ] Establish 1,000,000 URLs/day only from measured end-to-end capacity; no current evidence supports this claim.
+
+
+## CI supply-chain hardening (2026-11-29)
+
+- [x] Resolve upstream Git refs for checkout v4, pnpm/action-setup v4, setup-node v4 and setup-go v5 through the GitHub API.
+- [x] Verify GitHub reports valid signatures for all four pinned commit/tag targets.
+- [x] Pin all CI action uses to immutable full commit SHAs.
+- [x] Disable persisted checkout credentials because the workflow does not push to the repository.
+- [ ] Obtain a passing GitHub Actions run for this workflow change and current branch HEAD.
+- [ ] Continue periodic action SHA updates after upstream security review; complete dependency/SBOM scan and independent security sign-off before production.
