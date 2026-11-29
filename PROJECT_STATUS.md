@@ -342,3 +342,9 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Set checkout `persist-credentials: false`; the workflow only needs read access to source and does not push changes.
 - This closes the repository's mutable-action-tag finding for the current workflow. It does not replace periodic reviewed SHA updates, dependency/SBOM scanning or independent security sign-off.
 - The workflow change has not yet been validated by a new CI run. No local tests, production infrastructure, secrets or live services were accessed.
+
+
+## CI action-pin completion checkpoint — 2026-11-29
+
+- Pinned all three checkout invocations (Node, crawler and database jobs), plus pnpm/action-setup, setup-node and setup-go, to immutable upstream SHAs. Checkout credential persistence is disabled in each job.
+- Latest workflow source commit before this documentation refresh: `7efcde6e8baf54d43deb069608ef13e6f2fcae3d`. CI workflow/status lookup remains unconfirmed; do not mark this change as passing until a GitHub Actions run is inspected.
