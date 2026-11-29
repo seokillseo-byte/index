@@ -392,3 +392,9 @@
 - Added separate wrong-header coverage and changed the duplicate-principal fixture to conflicting SCRAM-SHA-512/PLAIN records, ensuring ambiguous identity output is rejected.
 - Clarified in source and runbook that `USER MECHANISM` is a fixture-defined expected schema, not a confirmed upstream CLI contract.
 - Latest code checkpoint: `e46510e80ceb984bbbde7a67c1a9f00230ba9500`; CI remains unconfirmed and live v26.3.1 compatibility is outstanding.
+
+
+## 2026-11-29 — Final parser validation checkpoint
+
+- Added separate missing/wrong header cases and conflicting-mechanism duplicate principal regression; clarified that the expected output schema is fixture-defined pending real v26.3.1 capture.
+- Latest status refresh records PR #6 still open/unmerged/not mergeable and CI unconfirmed by available workflow/status lookup. No live broker, VPS, restore or benchmark was run.
