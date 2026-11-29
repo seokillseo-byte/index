@@ -51,7 +51,7 @@ case "$1 $2 $3" in
     printf '%s %s\n' "$username" "$mechanism" >> "$MOCK_USERS"
     ;;
   "security acl list")
-    principal=''; resource_type=''; resource=''; operation=''
+    principal=''; resource_type=''; resource=''; operation=''; pattern_type=''
     while (($#)); do
       case "$1" in
         --allow-principal) principal="$2"; shift 2 ;;
@@ -59,10 +59,15 @@ case "$1 $2 $3" in
         --group) resource_type=group; resource="$2"; shift 2 ;;
         --cluster) resource_type=cluster; resource=kafka-cluster; shift ;;
         --operation) operation="$2"; shift 2 ;;
+        --resource-pattern-type) pattern_type="$2"; shift 2 ;;
         *) shift ;;
       esac
     done
-    grep -Fxq "$principal|$operation|$resource_type|$resource" "$MOCK_ACLS" && printf '%s\n' "$principal" || true
+    if [[ "$resource_type" != cluster && "$pattern_type" != literal ]]; then
+      echo "topic/group ACL lookup must require literal resource matching" >&2
+      exit 3
+    fi
+    grep -Fxq "$principal|$operation|$resource_type|$resource" "$MOCK_ACLS" && printf '%s\\n' "$principal" || true
     ;;
   "security acl create")
     principal=''; resource_type=''; resource=''; operation=''
