@@ -231,3 +231,12 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [ ] Confirm CI execution on the latest branch checkpoint.
 - [ ] Run the real non-production TLS/SCRAM/positive-negative ACL test plan, including denied cross-topic/group access and wrong credential/CA cases.
 - [ ] Rehearse restart/recovery and disposable cold-copy volume upgrade/rollback.
+
+
+## Current secure Redpanda checkpoint (2026-11-29)
+
+- [x] Exact mock assertion for the three application SCRAM-SHA-512 principals.
+- [x] Exact mock assertion for all 11 documented least-privilege ACL tuples.
+- [ ] Confirm CI execution/result for the latest checkpoint `c2f530c5b8e5888902add0670d6480b14a68d88e`.
+- [ ] Execute the secure overlay on disposable non-production infrastructure and verify real TLS/SCRAM authentication plus positive/negative ACL behavior.
+- [ ] Verify service restart/recovery and perform the separate cold-copy data-volume upgrade/rollback rehearsal.
