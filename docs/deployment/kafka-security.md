@@ -164,6 +164,22 @@ The script grants exactly the ACL matrix above. It is repeat-safe for already-cr
 9. Restart each service and verify it reconnects without losing committed/acknowledged work.
 10. Record the broker version, certificate fingerprints, ACL export, test results and rollback plan.
 
+### Required deny checks
+
+The live test must prove the ACLs are restrictive, not merely that the allowed operations succeed. At minimum, record these denied operations:
+
+| Principal | Operation that must be denied |
+|---|---|
+| `index-assist-crawler` | Read `provider.jobs` |
+| `index-assist-provider` | Read `url.ingestion` |
+| `index-assist-crawler` | Write `url.ingestion` |
+| `index-assist-provider` | Write `provider.jobs` |
+| `index-assist-crawler` | Read group `index-assist-provider-v1` |
+| `index-assist-provider` | Read group `index-assist-crawler-v1` |
+| all application principals | Create topics / cluster-admin operations |
+
+These deny checks should be performed with the application credentials, and a failed/denied operation must not be treated as a test failure of the broker: the denial is the expected security result. Also verify that the ACL export contains no wildcard topic, wildcard group, or application-principal superuser grant.
+
 Do not roll out to production until the positive and negative ACL tests pass. If ACL enforcement is enabled before all principals and topic/group permissions are ready, the consumers and relay will fail closed and queues will accumulate.
 
 ## Existing CI coverage and limitations
