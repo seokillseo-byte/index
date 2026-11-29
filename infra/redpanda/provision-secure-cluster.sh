@@ -30,6 +30,7 @@ ensure_user() {
     NF == 0 { next }
     NF != 2 { exit 2 }
     { print $1 "|" $2 }
+    END { if (NR == 0) exit 2 }
   ')"; then
     echo "Unrecognized rpk security user list --format text output; refusing to provision users" >&2
     exit 1
