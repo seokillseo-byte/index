@@ -247,3 +247,11 @@ Next: provision actual non-production certificates and secret files, bring up th
 
 
 - Additional hardening: duplicate principal rows in the user-list output are rejected as ambiguous; a mock regression covers this case. This remains parser/fixture validation only, not live CLI compatibility evidence.
+
+
+## 2026-11-29 — Duplicate principal parser guard checkpoint
+
+- Current source and test checkpoint: user-list parsing now rejects empty output, invalid header, malformed rows and duplicate principal rows before service-user provisioning. Mock cases cover all four invalid-output classes.
+- CI workflow includes the secure provisioning mock test and push trigger for this branch. However, workflow-run and combined-status lookups for the latest checkpoint returned no entries; CI execution is unconfirmed.
+- PR #6 remains open/unmerged and GitHub reports mergeable=false. Current compare: 487 commits ahead and 1 behind main. No merge/rebase/deployment was performed.
+- Real Redpanda v26.3.1 CLI output and non-production broker validation remain outstanding.
