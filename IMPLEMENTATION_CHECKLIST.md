@@ -279,3 +279,8 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - Provisioning now fails closed when an expected service username already exists with another mechanism; it does not silently treat a PLAIN/other-mechanism identity as compliant.
 - Added mock regression coverage for an existing crawler principal with `PLAIN`, restoring the fixture to SCRAM afterward.
 - Source changes are committed, but execution on the latest branch head is not confirmed. Live broker user-list output/behavior remains to be verified against the pinned Redpanda release.
+
+## 2026-11-29 — Redpanda user-list output compatibility gate
+- Reviewed the upstream `rpk security user list` reference: it documents supported formats but does not specify the exact `--format text` columns consumed by the new existing-principal mechanism check.
+- The mock test currently models `USER MECHANISM` with username in column 1 and mechanism in column 2. This proves the script's intended branch behavior only; it does not prove the pinned v26.3.1 CLI emits that schema.
+- Keep provisioning fail-closed. Before non-production rollout, capture the actual CLI output from a disposable v26.3.1 broker and confirm the parser. If the output differs, revise parser and regression fixture together, then run CI. Do not treat live idempotency as verified yet.
