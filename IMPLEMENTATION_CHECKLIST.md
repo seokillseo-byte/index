@@ -345,3 +345,10 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 
 - [x] Corrected the ACL-list mock's output newline escape so its simulated CLI response uses a real line terminator, consistent with the user-list and ACL-create fixtures.
 - [ ] Confirm this test-only correction in GitHub Actions on the resulting branch head.
+
+
+## Final checkpoint refresh — 2026-11-29
+
+- Latest branch head: `80f24c3bdb1f56e21c0d29245e45b460d76698db`.
+- PR #6 remains open/unmerged; GitHub reports `mergeable=false`. Branch compare: 534 ahead, 1 behind `main`.
+- Available workflow-run and combined-status queries returned no entries; latest CI is unconfirmed.
