@@ -235,5 +235,5 @@ Next: provision actual non-production certificates and secret files, bring up th
 
 - The secure provisioner now validates the `rpk security user list --format text` header and requires exactly two fields in each non-empty row before deciding whether a service principal exists.
 - Unknown/malformed output now aborts provisioning before user creation rather than being interpreted as an empty user list.
-- Added mock rejection cases for a missing header and malformed row. These tests are source changes wired into Node CI; execution on the latest commit is not yet confirmed.
+- Added mock rejection cases for empty output, a missing header and malformed row. These tests are source changes wired into Node CI; execution on the latest commit is not yet confirmed.
 - This does not establish the real v26.3.1 CLI output schema. Actual non-production CLI capture remains required; no broker was started or accessed.
