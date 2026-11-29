@@ -212,3 +212,8 @@ The parser regression fixture now distinguishes a missing header from an unexpec
 
 
 Compatibility reminder: the parser's `USER MECHANISM` header and two-column record layout are expected by the authored regression fixture only. They are not confirmed by upstream CLI documentation or a captured v26.3.1 broker response. Mock coverage rejects empty output, missing/wrong headers, malformed rows and duplicate principals with conflicting mechanisms.
+
+
+### CI regression follow-up
+
+CI #502/#503 failed in the secure Compose mock because the Ruby validator was invoked without its required merged-YAML filename argument. This was fixed by passing the generated `$TMP/compose.merged.yml` path. CI #504 passed all three jobs, including the repaired Compose validator and secure provisioning mocks. This is CI validation of the compose/test fixture, not a live Redpanda startup or TLS/SCRAM/ACL test.
