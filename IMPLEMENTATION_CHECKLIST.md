@@ -297,3 +297,5 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 
 - [ ] Confirm CI on latest checkpoint `3486030c98e39aa9e53a16867d6d86f2bc99d9d6`; workflow-run and combined-status lookups returned no entries, so execution is unconfirmed.
 - [ ] Verify actual `rpk security user list --format text` output with pinned Redpanda v26.3.1 on disposable non-production broker.
+
+- [x] Distinguish missing and wrong user-list headers in mock coverage; reject duplicate principal rows even when mechanisms conflict.
