@@ -258,3 +258,11 @@ Next: provision actual non-production certificates and secret files, bring up th
 
 
 - Additional regression precision: mock coverage now separately rejects a missing header, an unexpected header name, malformed rows, empty output, and duplicate principal rows with conflicting mechanisms. The source comment now describes the header as the fixture's expected contract, not as an upstream-observed schema.
+
+
+## 2026-11-29 — Latest parser regression checkpoint
+
+- Latest source/documentation HEAD before this status refresh: `e46510e80ceb984bbbde7a67c1a9f00230ba9500`.
+- Mock parser coverage now distinguishes empty output, missing header, unexpected header name, malformed row, and duplicate principal rows with conflicting mechanisms. Source comment explicitly identifies the schema as fixture-defined, not upstream-confirmed.
+- PR #6 remains open and unmerged; GitHub reports mergeable=false, 496 commits ahead and 1 behind main. Workflow/status lookup for this head returned no entries; CI is unconfirmed.
+- Actual CLI output from Redpanda v26.3.1 and all live broker checks remain outstanding. No broker or VPS was accessed.
