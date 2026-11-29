@@ -318,3 +318,10 @@ Next: provision actual non-production certificates and secret files, bring up th
 
 - Corrected an over-escaped newline in the mock `rpk security acl list` response. The fixture now emits a real newline instead of a literal backslash-n sequence, keeping simulated CLI output faithful to the other mock commands.
 - Source re-fetch confirms the corrected format string. This is static inspection only; no local shell execution or CI pass is claimed.
+
+
+## 2026-11-29 — Final ACL mock checkpoint refresh
+
+- Latest branch head: `80f24c3bdb1f56e21c0d29245e45b460d76698db`; PR #6 is open and unmerged, with GitHub reporting `mergeable=false`. Branch is 534 commits ahead and 1 behind `main`.
+- Re-fetched the secure provisioner and ACL mock after the newline correction. The mock now returns a real newline for ACL-list output; ACL lookup compares the requested host and ACL creation stores wildcard host. The restricted-host fixture asserts a separate wildcard grant is created.
+- CI remains unconfirmed because available workflow-run and combined-status lookups returned no entries. No local shell tests or live broker checks were run.
