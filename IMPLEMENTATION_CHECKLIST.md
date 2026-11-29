@@ -292,3 +292,5 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 
 - [x] Reject empty, header-mismatched and malformed `rpk security user list --format text` output before provisioning; matching mock cases are present in the feature branch.
 - [ ] Latest checkpoint `a8aad77643fdb17c72967d1b46a7fb679fbe2ab6`: confirm push-triggered CI; workflow/status lookup returned no entries, so no pass is claimed.
+
+- [x] Reject duplicate principal rows in the Redpanda user-list parser and cover the ambiguous-output case in the mock suite.
