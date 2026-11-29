@@ -375,3 +375,10 @@
 - Final documentation checkpoint: `a8aad77643fdb17c72967d1b46a7fb679fbe2ab6`. GitHub reports PR #6 open/unmerged/not mergeable, 478 ahead and 1 behind main. Available workflow/status lookup returned no entries; CI is unconfirmed.
 
 - Hardened the user-list parser further to reject duplicate principal rows; added a matching mock regression. No claim of real CLI schema compatibility is made.
+
+
+## 2026-11-29 — Duplicate principal parser guard checkpoint
+
+- Parser now rejects empty, invalid-header, malformed-row and duplicate-principal user-list output; matching mock regression cases are present and the CI workflow invokes the mock test.
+- Latest code/documentation checkpoint: `3486030c98e39aa9e53a16867d6d86f2bc99d9d6`. CI result is unconfirmed because the available workflow/status lookups returned no entries.
+- PR #6 remains open, unmerged and not mergeable; branch is 487 commits ahead and 1 behind main. No rebase, merge, deployment or secret change.
