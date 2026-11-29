@@ -86,7 +86,7 @@ case "$1 $2 $3" in
         *) shift ;;
       esac
     done
-    printf '%s|%s|%s|%s\n' "$principal" "$operation" "$resource_type" "$resource" >> "$MOCK_ACLS"
+    printf '%s|%s|%s|%s|*\n' "$principal" "$operation" "$resource_type" "$resource" >> "$MOCK_ACLS"
     ;;
   *)
     echo "unexpected rpk command" >&2
@@ -215,7 +215,7 @@ restricted_acl='User:index-assist-provider|read|topic|provider.jobs'
 grep -Fxq "$restricted_acl|*" "$MOCK_ACLS"
 grep -Fvx "$restricted_acl|*" "$MOCK_ACLS" > "$TMP/acls.without.wildcard"
 mv "$TMP/acls.without.wildcard" "$MOCK_ACLS"
-printf '%s|192.0.2.10\\n' "$restricted_acl" >> "$MOCK_ACLS"
+printf '%s|192.0.2.10\n' "$restricted_acl" >> "$MOCK_ACLS"
 bash "$ROOT/infra/redpanda/provision-secure-cluster.sh"
 grep -Fxq "$restricted_acl|192.0.2.10" "$MOCK_ACLS"
 grep -Fxq "$restricted_acl|*" "$MOCK_ACLS"
