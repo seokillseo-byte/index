@@ -237,3 +237,10 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Unknown/malformed output now aborts provisioning before user creation rather than being interpreted as an empty user list.
 - Added mock rejection cases for empty output, a missing header and malformed row. These tests are source changes wired into Node CI; execution on the latest commit is not yet confirmed.
 - This does not establish the real v26.3.1 CLI output schema. Actual non-production CLI capture remains required; no broker was started or accessed.
+
+
+## 2026-11-29 — Latest Redpanda parser hardening checkpoint
+
+- Latest branch head: `a8aad77643fdb17c72967d1b46a7fb679fbe2ab6`; PR #6 remains open, unmerged and GitHub reports `mergeable=false`. Branch comparison: 478 commits ahead and 1 behind `main`.
+- The user-list parser rejects empty output, an unexpected header and malformed rows before creating service principals. Matching mock regression cases are present.
+- Latest workflow/status lookup returned no runs/statuses. Do not treat CI as passed. Actual Redpanda v26.3.1 CLI output and live TLS/SCRAM/ACL validation remain environment-dependent release gates.
