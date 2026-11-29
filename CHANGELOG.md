@@ -346,3 +346,9 @@
 
 - Fixed the provisioning mock's negative-path fixture cleanup after user records were expanded to include the SCRAM mechanism. Removal now matches the username field, and restored principals retain the expected `SCRAM-SHA-512` record.
 - This is test-only hardening; no runtime provisioning behavior changed.
+
+
+## 2026-11-29 — SCRAM mock fixture consistency correction
+
+- Corrected the remaining stale one-column fixture operations in the secure Redpanda provisioning mock: outbox restoration now includes `SCRAM-SHA-512`, and crawler/provider cleanup matches the username field in two-column mock records.
+- Source was re-fetched after the change. No local test execution, CI pass or live broker validation is claimed.
