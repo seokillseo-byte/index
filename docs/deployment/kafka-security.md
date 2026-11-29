@@ -224,3 +224,8 @@ CI #502/#503 failed in the secure Compose mock because the Ruby validator was in
 ### ACL idempotency host matching
 
 When checking whether an application ACL already exists, the secure provisioner filters `rpk security acl list` with `--allow-host "*"` as well as the exact principal, operation and resource. This avoids treating a grant restricted to one client host as equivalent to the wildcard-host grant created by the provisioner. The mock CLI rejects ACL lookups that omit the wildcard-host filter. Review the live ACL export for unexpected host restrictions and wildcard grants during the non-production verification; the mock does not replace that live check.
+
+
+### ACL host-filter behavior regression
+
+The provisioning mock models ACL host identity as a separate field. It seeds a host-restricted grant for an otherwise identical principal/operation/resource tuple, then verifies that a lookup filtered with `--allow-host "*"` does not treat that restricted grant as satisfying the wildcard-host requirement and provisions a distinct wildcard-host grant. This is mock behavior coverage only; inspect/export live ACLs and verify actual host matching on the pinned non-production broker before release.
