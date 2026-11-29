@@ -382,3 +382,6 @@
 - Parser now rejects empty, invalid-header, malformed-row and duplicate-principal user-list output; matching mock regression cases are present and the CI workflow invokes the mock test.
 - Latest code/documentation checkpoint: `3486030c98e39aa9e53a16867d6d86f2bc99d9d6`. CI result is unconfirmed because the available workflow/status lookups returned no entries.
 - PR #6 remains open, unmerged and not mergeable; branch is 487 commits ahead and 1 behind main. No rebase, merge, deployment or secret change.
+
+
+- Expanded Redpanda user-list mock regressions to cover wrong header names separately and duplicate principals with conflicting mechanisms; clarified that the expected text schema comes from the fixture, not upstream CLI evidence.
