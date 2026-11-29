@@ -384,3 +384,18 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 
 
 - [ ] Confirm the pinned-action workflow succeeds across Node, crawler and database jobs on the current branch head.
+
+
+## 2026-11-29 — Operational checkpoint refresh
+
+- [x] Re-verify PR #6 and branch comparison: open/unmerged, mergeable=false, 552 ahead and 1 behind main.
+- [x] Query current HEAD workflow runs and combined status for `aec1741db1eb776adace453df40af672fa14b988`; both returned empty arrays, so CI remains unconfirmed.
+- [x] Preserve the latest explicitly evidenced CI pass as #504 on `ca792c682122fe293084db49bd17facadce7534f`; do not mark current HEAD green without a run.
+- [ ] Obtain passing CI for current HEAD.
+- [ ] Live Redpanda v26.3.1 CLI parser compatibility, TLS/SCRAM, ACL allow/deny, invalid credential/CA and restart/recovery tests.
+- [ ] Disposable cold-copy legacy volume upgrade and rollback rehearsal.
+- [ ] Off-site encrypted backup replication, approved retention/RPO/RTO, independent age-key retrieval and non-production restore drill.
+- [ ] Dedicated queue benchmark, sustained backpressure and worker failure/recovery evidence; Google/Bing non-production E2E.
+- [ ] Deployed multi-instance Redis outage/recovery drill; metrics/logging/alert thresholds, owners and alert-delivery test.
+- [ ] Independent security/dependency/SBOM review and sign-off.
+- [ ] Production VPS/HTTPS/DNS only after all gates and explicit approval; 1,000,000 URLs/day remains unproven until measured end-to-end capacity exists.
