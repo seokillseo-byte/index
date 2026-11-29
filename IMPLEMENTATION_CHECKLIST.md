@@ -214,3 +214,10 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [x] Use explicit per-file readability and non-empty checks to avoid Compose environment interpolation of a shell loop variable.
 - [x] Assert all five certificate-material paths have the startup checks in merged Compose.
 - [ ] Confirm CI and non-production runtime behavior.
+
+
+## Secure Redpanda bootstrap consistency
+
+- [x] Secure Compose first-start bootstrap refuses an Admin username that does not match the configured bootstrap superuser.
+- [x] Secure Compose merged-config test asserts bootstrap Admin API authentication, superuser identity and runtime guard.
+- [ ] Execute the secure overlay against a disposable non-production Redpanda v26.3.1 broker and verify authenticated bootstrap/healthcheck/provisioning behavior.
