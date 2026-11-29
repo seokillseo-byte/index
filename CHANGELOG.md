@@ -459,3 +459,9 @@
 - Replaced mutable action tags in `.github/workflows/ci.yml` with immutable SHAs for actions/checkout v4, pnpm/action-setup v4, actions/setup-node v4 and actions/setup-go v5. Resolved upstream Git refs through GitHub; GitHub reports valid signatures for the referenced commits and pnpm annotated tag.
 - Set checkout `persist-credentials: false` to avoid retaining the read-only workflow token in the local Git config.
 - CI for this change is pending; the current workflow-run/status wrappers do not yet provide a confirmed run. This is not a complete dependency audit or independent security approval.
+
+
+## 2026-11-29 — Complete CI action pin coverage
+
+- Follow-up review found two additional checkout invocations in the crawler and database jobs. Pinned those as well; all three checkout jobs now use the same verified immutable SHA and set `persist-credentials: false`.
+- All action references in the workflow are now full immutable SHAs. Workflow validation on GitHub Actions remains pending.
