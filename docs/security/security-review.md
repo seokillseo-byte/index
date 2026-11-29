@@ -72,7 +72,8 @@ Required before public production: run dependency/SBOM and vulnerability review,
 - Keep `OPENAPI_ENABLED=false` in production unless documentation exposure is explicitly approved.
 - Keep CORS origins restricted to known application origins; do not use wildcard origins with credentials.
 - Keep production env files and database URLs out of GitHub issues, logs and chat.
-- Pin GitHub Actions to reviewed immutable commit SHAs as part of supply-chain hardening.
+- [x] Pin all third-party GitHub Actions used by CI to reviewed immutable commit SHAs. The referenced checkout v4, setup-node v4, setup-go v5 and pnpm/action-setup v4 targets were resolved from their upstream Git refs; GitHub reports valid commit/tag signatures for all four. Checkout also disables persisted credentials.
+- Keep action SHA updates under explicit review; pinning prevents mutable-tag drift but does not replace periodic upstream security updates or dependency review.
 - Review container image update cadence and vulnerability scanning before release.
 
 ## Decision
