@@ -294,3 +294,6 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [ ] Latest checkpoint `a8aad77643fdb17c72967d1b46a7fb679fbe2ab6`: confirm push-triggered CI; workflow/status lookup returned no entries, so no pass is claimed.
 
 - [x] Reject duplicate principal rows in the Redpanda user-list parser and cover the ambiguous-output case in the mock suite.
+
+- [ ] Confirm CI on latest checkpoint `3486030c98e39aa9e53a16867d6d86f2bc99d9d6`; workflow-run and combined-status lookups returned no entries, so execution is unconfirmed.
+- [ ] Verify actual `rpk security user list --format text` output with pinned Redpanda v26.3.1 on disposable non-production broker.
