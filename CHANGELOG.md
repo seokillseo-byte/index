@@ -413,3 +413,10 @@
 - Added mock enforcement that rejects topic/group ACL lookups without the literal filter.
 - Documented the exact-match requirement and retained live ACL export/prefix-grant inspection as a non-production release gate.
 - CI execution on the resulting checkpoint and live broker validation are not yet confirmed.
+
+
+## 2026-11-29 — Require wildcard-host ACL matches during provisioning
+
+- Hardened secure provisioner ACL existence checks to require `--allow-host "*"` for topic, group and cluster resources, so a host-restricted grant cannot satisfy the wildcard-host access expected by the applications.
+- Added mock enforcement for the wildcard-host filter while retaining literal topic/group pattern enforcement.
+- Updated Kafka security runbook, project status and implementation checklist. CI on this checkpoint and live Redpanda ACL host/deny validation remain unconfirmed.
