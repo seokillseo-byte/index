@@ -377,7 +377,10 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 
 - [x] Resolve upstream Git refs for checkout v4, pnpm/action-setup v4, setup-node v4 and setup-go v5 through the GitHub API.
 - [x] Verify GitHub reports valid signatures for all four pinned commit/tag targets.
-- [x] Pin all CI action uses to immutable full commit SHAs.
+- [x] Pin every CI action invocation (all three checkout jobs plus pnpm/action-setup, setup-node and setup-go) to immutable full commit SHAs.
 - [x] Disable persisted checkout credentials because the workflow does not push to the repository.
 - [ ] Obtain a passing GitHub Actions run for this workflow change and current branch HEAD.
 - [ ] Continue periodic action SHA updates after upstream security review; complete dependency/SBOM scan and independent security sign-off before production.
+
+
+- [ ] Confirm the pinned-action workflow succeeds across Node, crawler and database jobs on the current branch head.
