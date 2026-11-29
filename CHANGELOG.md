@@ -325,3 +325,11 @@
 
 - Replaced the secure broker startup loop variable with explicit per-path readability and non-empty checks to avoid Compose interpolation of shell variables.
 - Updated static merged-Compose assertions; CI execution and live container validation remain outstanding.
+
+
+## 2026-11-29 — Secure Redpanda exact ACL/user matrix regression coverage
+
+- Strengthened the secure provisioning mock to retain the SCRAM mechanism for created application users and assert the exact expected three-principal SCRAM-SHA-512 set.
+- Added an exact 11-tuple ACL matrix assertion for principal, operation, resource type and resource, catching missing or over-broad ACLs that an entry-count-only test could miss.
+- Kept the existing repeat-safe re-run and invalid-configuration/no-mutation coverage.
+- No live Redpanda broker or production credentials were accessed; CI execution on the new checkpoint and runtime TLS/SCRAM/ACL enforcement remain outstanding.
