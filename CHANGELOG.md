@@ -352,3 +352,8 @@
 
 - Corrected the remaining stale one-column fixture operations in the secure Redpanda provisioning mock: outbox restoration now includes `SCRAM-SHA-512`, and crawler/provider cleanup matches the username field in two-column mock records.
 - Source was re-fetched after the change. No local test execution, CI pass or live broker validation is claimed.
+
+## 2026-11-29 — Reject non-SCRAM existing Redpanda principals
+- Secure Redpanda provisioning now verifies the mechanism of an existing service username instead of accepting any matching username as SCRAM.
+- Added regression coverage for a pre-existing service principal configured with `PLAIN`; no credentials are rotated and no live broker was accessed.
+- CI execution on the resulting branch head and live broker validation remain unconfirmed.
