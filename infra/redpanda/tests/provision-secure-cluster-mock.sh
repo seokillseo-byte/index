@@ -145,10 +145,10 @@ expect_rejected 'missing Admin API CA file' env RPK_ADMIN_TLS_CA="$TMP/missing-a
 : > "$TMP/empty-admin-ca.crt"
 expect_rejected 'empty Admin API CA file' env RPK_ADMIN_TLS_CA="$TMP/empty-admin-ca.crt"
 printf 'short\n' > "$TMP/short.pass"
-grep -Fxv 'index-assist-outbox' "$MOCK_USERS" > "$TMP/users.without.outbox"
+awk '$1 != "index-assist-outbox"' "$MOCK_USERS" > "$TMP/users.without.outbox"
 mv "$TMP/users.without.outbox" "$MOCK_USERS"
 expect_rejected 'short service password' env OUTBOX_PASSWORD_FILE="$TMP/short.pass"
-printf 'index-assist-outbox\n' >> "$MOCK_USERS"
+printf 'index-assist-outbox SCRAM-SHA-512\n' >> "$MOCK_USERS"
 # Missing and empty service-secret files must be rejected on the new-user path.
 grep -Fxv 'index-assist-outbox' "$MOCK_USERS" > "$TMP/users.without.outbox"
 mv "$TMP/users.without.outbox" "$MOCK_USERS"
@@ -167,7 +167,7 @@ for spec in 'crawler:index-assist-crawler:CRAWLER_PASSWORD_FILE' 'provider:index
   expect_rejected "missing $service service password file" env "$variable=$TMP/missing-$service.pass"
   : > "$TMP/empty-$service.pass"
   expect_rejected "empty $service service password file" env "$variable=$TMP/empty-$service.pass"
-  printf '%s\n' "$principal" >> "$MOCK_USERS"
+  printf '%s SCRAM-SHA-512\n' "$principal" >> "$MOCK_USERS"
 done
 chmod 000 "$TMP/ca.crt"
 expect_rejected 'unreadable CA file' env
