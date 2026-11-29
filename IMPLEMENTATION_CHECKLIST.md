@@ -263,3 +263,13 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [x] Re-fetch the test source and confirm no stale one-column principal cleanup remains in the reviewed fixture paths.
 - [ ] Confirm the updated mock executes successfully in CI on the latest branch head.
 - [ ] Run live non-production Redpanda TLS/SCRAM/ACL and recovery validation.
+
+
+## Latest SCRAM fixture checkpoint (2026-11-29)
+
+- [x] Corrected the final stale outbox/crawler/provider mock fixture operations after recording the SCRAM mechanism.
+- [x] Re-fetched the test source and checked the principal removal/restoration patterns.
+- [ ] Confirm CI execution for PR head `763c2988a939c55aee691a2147f9d828eb65e327`.
+- [ ] Execute live Redpanda v26.3.1 TLS/SCRAM/ACL tests, including expected-deny and invalid-credential/CA cases.
+- [ ] Verify effective container UID/GID and secret readability; test broker/workload restart and recovery.
+- [ ] Rehearse cold-copy legacy-volume upgrade and rollback on disposable non-production infrastructure.
