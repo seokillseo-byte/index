@@ -356,9 +356,9 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 
 ## Release and operations gate reconciliation (2026-11-29)
 
-- [x] Verify PR #6 state and compare branch against main: open/unmerged, mergeable=false, 537 ahead and 1 behind; do not rebase/merge automatically.
+- [x] Verify PR #6 state and compare branch against main: open/unmerged, mergeable=false, 540 ahead and 1 behind; do not rebase/merge automatically.
 - [x] Review current CI workflow triggers and job coverage (Node/Redis, Compose and Redpanda mocks, backup/restore mocks, crawler Go race/vet, database migrations and tenant/auth SQL regressions).
-- [x] Record the latest explicitly evidenced CI pass: #504 on `ca792c682122fe293084db49bd17facadce7534f`; current HEAD `16bdb9536e19604ebecd4867fdba071e43297bac` has no workflow runs or combined statuses exposed by the available GitHub lookups, so latest-head CI remains unconfirmed.
+- [x] Record the latest explicitly evidenced CI pass: #504 on `ca792c682122fe293084db49bd17facadce7534f`; current HEAD `ab8a183489c6df48da397bebdc2676c2cdc6e6c0` has no workflow runs or combined statuses exposed by the available GitHub lookups, so latest-head CI remains unconfirmed.
 - [ ] Obtain and verify a passing CI run for the current branch HEAD.
 - [ ] Capture actual `rpk security user list --format text` output from disposable Redpanda v26.3.1; reconcile parser/fixture only against observed output.
 - [ ] Execute live broker TLS/SCRAM, ACL allow/deny, wrong-password/untrusted-CA, ACL export and restart/recovery tests.
