@@ -190,3 +190,10 @@ Next: provision actual non-production certificates and secret files, bring up th
 - The available commit workflow-run lookup and combined-status lookup return no entries for this latest checkpoint. CI is therefore **unconfirmed**, not passed.
 - No local test execution, live Redpanda broker, VPS, production credentials, existing data volume, merge or rebase was performed.
 - Exact mock ACL/user coverage is now in place; the next gate is runtime non-production Redpanda validation.
+
+
+## 2026-11-29 — Correct SCRAM mock fixture restoration after mechanism tracking
+
+- Static review of the exact user-matrix test found that the negative-path fixture cleanup still matched old one-column mock user records after the mock was upgraded to record `username mechanism`.
+- Corrected all service-principal removal/restoration paths to match the username field and restore `SCRAM-SHA-512` records. This prevents the new exact-user assertion format from invalidating the existing negative-path tests.
+- No production behavior changed. No local test execution or live broker validation was claimed.
