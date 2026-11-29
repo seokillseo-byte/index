@@ -282,3 +282,11 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Fixed the test invocation to pass `$TMP/compose.merged.yml` as the Ruby script argument.
 - CI #504 passed on `ca792c682122fe293084db49bd17facadce7534f`: Node, database and crawler jobs all succeeded. Node included shell syntax, backup/restore mocks, Redpanda topic/security mocks and the repaired secure Compose validation.
 - PR #6 remains open/unmerged and mergeable=false; branch is 505 commits ahead and 1 behind main. No merge, rebase, deployment, secret change or live broker operation.
+
+
+## 2026-11-29 — Literal ACL lookup hardening
+
+- Static review of the current Redpanda CLI reference identified that `rpk security acl list` defaults resource matching to `any`, which can include prefixed and literal ACLs. The secure provisioner previously treated any matching list output as proof that the exact topic/group ACL existed.
+- Updated topic/group ACL existence checks to pass `--resource-pattern-type literal`, preventing a prefix ACL from satisfying the exact-resource check.
+- Tightened the provisioning mock so topic/group ACL list calls fail unless the literal filter is supplied. Updated the Kafka security runbook and implementation checklist.
+- This is source-level hardening only. CI for the new checkpoint and live ACL export/deny tests remain outstanding; no live broker or credentials were used.
