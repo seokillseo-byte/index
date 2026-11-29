@@ -1,4 +1,4 @@
-## 2026-11-29 — Secure Redpanda bootstrap identity consistency
+## 2026-11-29 — Strengthen secure Redpanda provisioning mock\n\n- Updated the secure provisioning mock to require non-empty SCRAM credentials and the SCRAM-SHA-512 mechanism on user creation.\n- Kept the existing repeatability and invalid TLS/SASL/secret-file rejection coverage.\n- This is static/mock coverage only; live Redpanda validation remains outstanding.\n\n## 2026-11-29 — Secure Redpanda bootstrap identity consistency
 
 - Added a fail-fast guard in the secure Compose broker startup so `REDPANDA_ADMIN_USER` must match the `index-assist-admin` superuser declared by the first-start bootstrap template.
 - Extended the merged-Compose regression test to verify the bootstrap Admin API authentication setting, superuser identity and runtime guard.
