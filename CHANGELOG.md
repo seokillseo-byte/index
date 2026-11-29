@@ -443,3 +443,12 @@
 
 - Latest code/documentation checkpoint: `80f24c3bdb1f56e21c0d29245e45b460d76698db`; PR #6 remains open/unmerged/not mergeable, 534 ahead and 1 behind main.
 - CI on this checkpoint remains unconfirmed. No local tests or live Redpanda broker validation are claimed.
+
+
+## 2026-11-29 — Release and operations gate reconciliation
+
+- Reviewed PR #6, branch comparison, current CI workflow, project status/checklist and Kafka security, backup/restore, security-review and observability runbooks.
+- Current HEAD is `16bdb9536e19604ebecd4867fdba071e43297bac`; PR #6 remains open/unmerged/not mergeable, with 537 commits ahead and 1 behind main.
+- CI #504 passed on `ca792c682122fe293084db49bd17facadce7534f`. Workflow-run and combined-status queries for current HEAD returned no entries, so current-head CI is unconfirmed.
+- Updated release tracking to distinguish source/mock preparation from live operational evidence. Remaining gates include Redpanda v26.3.1 CLI/TLS/SCRAM/ACL/recovery, cold-copy volume upgrade/rollback, off-site backup/key recovery/restore drill, non-production queue and worker benchmarks, provider-account E2E, Redis outage drill, observability/alert delivery, independent security review and approved production VPS/HTTPS/DNS validation.
+- No local tests, live broker, VPS, database restore, provider calls, benchmark, production deployment, merge/rebase or secret change was performed.
