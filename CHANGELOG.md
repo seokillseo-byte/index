@@ -465,3 +465,12 @@
 
 - Follow-up review found two additional checkout invocations in the crawler and database jobs. Pinned those as well; all three checkout jobs now use the same verified immutable SHA and set `persist-credentials: false`.
 - All action references in the workflow are now full immutable SHAs. Workflow validation on GitHub Actions remains pending.
+
+
+## 2026-11-29 — Operational checkpoint refresh
+
+- Verified PR #6 remains open and unmerged; GitHub reports mergeable=false. Branch comparison is diverged: 552 commits ahead and 1 behind main. No rebase or merge was attempted.
+- Current branch HEAD is aec1741db1eb776adace453df40af672fa14b988. The available workflow-run and combined-status lookups returned empty arrays for this SHA; current-head CI is unconfirmed, not passed. The latest explicitly evidenced passing CI checkpoint remains #504 on ca792c682122fe293084db49bd17facadce7534f.
+- Re-reviewed the operations gates. Static Compose/provisioner mocks and runbooks do not replace live Redpanda v26.3.1 CLI/TLS/SCRAM/ACL tests, disposable-volume upgrade/rollback, off-site backup/key-retrieval/restore drill, dedicated queue/load/recovery benchmark, provider-account E2E, deployed Redis outage test, or alert-delivery validation.
+- No live broker, VPS, production service, provider account, benchmark host, off-site storage or PostgreSQL restore target is available through this GitHub-only workflow. No operational test, local shell test, production deployment, secret change or destructive action is claimed.
+- Next safe sequence: obtain a confirmed CI run on current HEAD; then use operator-controlled non-production infrastructure to verify the pinned Redpanda CLI/parser and live TLS/SCRAM/ACL behavior; complete off-site backup/key recovery and restore drill; run queue/load/failure and provider E2E tests; validate Redis outage and alert delivery; obtain independent security sign-off. Production VPS/HTTPS/DNS and the 1M URLs/day claim remain blocked on evidence and explicit approval.
