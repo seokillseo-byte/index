@@ -365,5 +365,5 @@
 ## 2026-11-29 — Fail closed on unknown Redpanda user-list output
 
 - Hardened the secure provisioner to require the expected user-list header and exactly two fields per non-empty row before checking existing service principals. Unknown output aborts before user creation.
-- Added mock regressions for missing headers and malformed rows. This closes a source-level fail-open gap but does not verify the real CLI text schema.
+- Added mock regressions for empty output, missing headers and malformed rows. This closes a source-level fail-open gap but does not verify the real CLI text schema.
 - CI on the resulting branch head and non-production Redpanda v26.3.1 compatibility validation remain outstanding.
