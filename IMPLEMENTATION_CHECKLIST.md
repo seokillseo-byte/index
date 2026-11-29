@@ -417,3 +417,22 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [ ] Deploy approved observability, define thresholds/owners, and verify alert delivery.
 - [ ] Obtain independent security/dependency/SBOM review and sign-off.
 - [ ] Production VPS/HTTPS/DNS only after release gates and explicit approval; 1M URLs/day remains unproven.
+
+
+## 2026-11-29 — CI #560 and operational release gates
+
+- [x] Confirm push-triggered CI #560 passed on `5af7009d78ef7b7017e1b21fe72d4fa321eec2c0`: https://github.com/seokillseo-byte/index/actions/runs/46257157179.
+- [x] Confirm all three CI jobs passed: database migrations and auth/tenant security regressions; crawler Go race/vet; Node typecheck/build/Jest, Redis integration/recovery, backup/restore mocks, Redpanda secure provisioning/Compose mocks and shell syntax checks.
+- [x] Correct `docs/deployment/release-process.md` to distinguish current CI evidence from historical checkpoints and to list ordered release gates.
+- [ ] Capture actual `rpk security user list --format text` output from pinned Redpanda v26.3.1 and validate the fail-closed parser against that output.
+- [ ] Execute live non-production Redpanda TLS/SCRAM, ACL allow/deny, wrong-password/untrusted-CA, ACL export and service restart/recovery tests.
+- [ ] Rehearse legacy v24.3.7 data-volume upgrade and rollback only on a verified cold disposable copy.
+- [ ] Configure off-site encrypted PostgreSQL backup, approved retention/RPO/RTO, independent age-key custody/retrieval, and complete a non-production restore drill with tenant/security checks.
+- [ ] Run the existing queue benchmark on dedicated non-production hardware; record jobs/sec, p50/p95/p99, database/host CPU and IO, connection counts and saturation.
+- [ ] Execute sustained backpressure and worker failure/recovery tests; run Google/Bing E2E using non-production provider accounts.
+- [ ] Run deployed multi-instance Redis shared-limit outage/recovery test.
+- [ ] Configure approved monitoring, thresholds and accountable owners; prove alert delivery.
+- [ ] Complete independent security/dependency/SBOM review and document sign-off.
+- [ ] Validate production VPS, HTTPS and DNS only after all preceding gates and explicit approval.
+- [ ] Prove 1,000,000 URLs/day only through measured end-to-end capacity; this target remains unverified.
+- No live infrastructure, credentials, certificates, off-site storage, restore target, provider account or production system was accessed for CI #560.
