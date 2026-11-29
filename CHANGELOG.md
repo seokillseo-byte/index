@@ -340,3 +340,9 @@
 - Branch head is `c2f530c5b8e5888902add0670d6480b14a68d88e`; PR #6 remains open/unmerged and GitHub reports `mergeable=false`.
 - The exact user/ACL matrix mock coverage is complete. Latest CI execution is not confirmed by the available workflow/status lookup.
 - Runtime Redpanda TLS/SCRAM/ACL validation, restart/recovery and cold-copy volume upgrade/rollback remain the next environment-dependent gates.
+
+
+## 2026-11-29 — Correct SCRAM mock fixture restoration
+
+- Fixed the provisioning mock's negative-path fixture cleanup after user records were expanded to include the SCRAM mechanism. Removal now matches the username field, and restored principals retain the expected `SCRAM-SHA-512` record.
+- This is test-only hardening; no runtime provisioning behavior changed.
