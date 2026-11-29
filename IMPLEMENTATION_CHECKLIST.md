@@ -273,3 +273,9 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [ ] Execute live Redpanda v26.3.1 TLS/SCRAM/ACL tests, including expected-deny and invalid-credential/CA cases.
 - [ ] Verify effective container UID/GID and secret readability; test broker/workload restart and recovery.
 - [ ] Rehearse cold-copy legacy-volume upgrade and rollback on disposable non-production infrastructure.
+
+## 2026-11-29 — Existing Redpanda principal mechanism validation
+- Tightened secure provisioning idempotency: an existing application principal is accepted only when `rpk security user list --format text` reports `SCRAM-SHA-512` for that username.
+- Provisioning now fails closed when an expected service username already exists with another mechanism; it does not silently treat a PLAIN/other-mechanism identity as compliant.
+- Added mock regression coverage for an existing crawler principal with `PLAIN`, restoring the fixture to SCRAM afterward.
+- Source changes are committed, but execution on the latest branch head is not confirmed. Live broker user-list output/behavior remains to be verified against the pinned Redpanda release.
