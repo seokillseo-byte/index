@@ -352,3 +352,22 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - Latest branch head: `80f24c3bdb1f56e21c0d29245e45b460d76698db`.
 - PR #6 remains open/unmerged; GitHub reports `mergeable=false`. Branch compare: 534 ahead, 1 behind `main`.
 - Available workflow-run and combined-status queries returned no entries; latest CI is unconfirmed.
+
+
+## Release and operations gate reconciliation (2026-11-29)
+
+- [x] Verify PR #6 state and compare branch against main: open/unmerged, mergeable=false, 537 ahead and 1 behind; do not rebase/merge automatically.
+- [x] Review current CI workflow triggers and job coverage (Node/Redis, Compose and Redpanda mocks, backup/restore mocks, crawler Go race/vet, database migrations and tenant/auth SQL regressions).
+- [x] Record the latest explicitly evidenced CI pass: #504 on `ca792c682122fe293084db49bd17facadce7534f`; current HEAD `16bdb9536e19604ebecd4867fdba071e43297bac` has no workflow runs or combined statuses exposed by the available GitHub lookups, so latest-head CI remains unconfirmed.
+- [ ] Obtain and verify a passing CI run for the current branch HEAD.
+- [ ] Capture actual `rpk security user list --format text` output from disposable Redpanda v26.3.1; reconcile parser/fixture only against observed output.
+- [ ] Execute live broker TLS/SCRAM, ACL allow/deny, wrong-password/untrusted-CA, ACL export and restart/recovery tests.
+- [ ] Rehearse v24.3.7 data migration on a cold disposable volume copy and prove rollback; leave the active legacy volume untouched.
+- [ ] Configure off-site encrypted backup destination, approved retention, independent age-key custody/retrieval and complete a non-production PostgreSQL restore drill with post-restore tenant/security checks.
+- [ ] Run queue benchmark on dedicated non-production hardware and record throughput, latency percentiles, DB/host CPU and IO, connections and saturation.
+- [ ] Execute sustained queue/backpressure and worker failure/recovery tests; run Google/Bing E2E with non-production provider accounts.
+- [ ] Run deployed multi-instance Redis shared-limit/outage/recovery test.
+- [ ] Deploy/choose approved metrics, logs and alerting; define thresholds/owners and test alert delivery.
+- [ ] Complete independent security/dependency review and document sign-off.
+- [ ] Validate production VPS, HTTPS and DNS only after all prior gates and explicit release approval.
+- [ ] Establish 1,000,000 URLs/day only from measured end-to-end capacity; no current evidence supports this claim.
