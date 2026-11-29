@@ -385,3 +385,10 @@
 
 
 - Expanded Redpanda user-list mock regressions to cover wrong header names separately and duplicate principals with conflicting mechanisms; clarified that the expected text schema comes from the fixture, not upstream CLI evidence.
+
+
+## 2026-11-29 — Expanded Redpanda parser regression coverage
+
+- Added separate wrong-header coverage and changed the duplicate-principal fixture to conflicting SCRAM-SHA-512/PLAIN records, ensuring ambiguous identity output is rejected.
+- Clarified in source and runbook that `USER MECHANISM` is a fixture-defined expected schema, not a confirmed upstream CLI contract.
+- Latest code checkpoint: `e46510e80ceb984bbbde7a67c1a9f00230ba9500`; CI remains unconfirmed and live v26.3.1 compatibility is outstanding.
