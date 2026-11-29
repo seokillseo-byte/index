@@ -290,3 +290,11 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Updated topic/group ACL existence checks to pass `--resource-pattern-type literal`, preventing a prefix ACL from satisfying the exact-resource check.
 - Tightened the provisioning mock so topic/group ACL list calls fail unless the literal filter is supplied. Updated the Kafka security runbook and implementation checklist.
 - This is source-level hardening only. CI for the new checkpoint and live ACL export/deny tests remain outstanding; no live broker or credentials were used.
+
+
+## 2026-11-29 — ACL wildcard-host idempotency hardening
+
+- Static review of `rpk security acl list` filters found that omitting `--allow-host` can match host-restricted ACLs as well as wildcard-host grants. The provisioner previously treated any matching principal/resource/operation result as sufficient.
+- Updated topic, group and cluster ACL existence checks to explicitly require `--allow-host "*"`, matching the wildcard host behavior of ACLs created without a host restriction.
+- Updated the provisioning mock to reject ACL list commands without the wildcard-host filter; literal topic/group resource matching remains enforced.
+- Updated the Kafka security runbook and implementation checklist. This is source/mock hardening only; CI and live broker ACL host-field/deny validation remain outstanding.
