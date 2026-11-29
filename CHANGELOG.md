@@ -357,3 +357,6 @@
 - Secure Redpanda provisioning now verifies the mechanism of an existing service username instead of accepting any matching username as SCRAM.
 - Added regression coverage for a pre-existing service principal configured with `PLAIN`; no credentials are rotated and no live broker was accessed.
 - CI execution on the resulting branch head and live broker validation remain unconfirmed.
+
+## 2026-11-29 — Redpanda provisioning compatibility note
+- Documented that the existing-user SCRAM mechanism parser relies on a text-output column layout that must still be confirmed against the pinned Redpanda CLI. Provisioning remains fail-closed until that non-production compatibility check is completed.
