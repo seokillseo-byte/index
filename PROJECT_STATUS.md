@@ -298,3 +298,9 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Updated topic, group and cluster ACL existence checks to explicitly require `--allow-host "*"`, matching the wildcard host behavior of ACLs created without a host restriction.
 - Updated the provisioning mock to reject ACL list commands without the wildcard-host filter; literal topic/group resource matching remains enforced.
 - Updated the Kafka security runbook and implementation checklist. This is source/mock hardening only; CI and live broker ACL host-field/deny validation remain outstanding.
+
+
+## 2026-11-29 — ACL host-restricted fixture coverage
+
+- Extended the secure Redpanda mock ACL model to include the host dimension and added a regression scenario where a host-restricted grant must not satisfy a wildcard-host lookup; provisioning must add a separate wildcard-host grant.
+- This is source-level mock coverage only. Latest CI execution and real v26.3.1 ACL host-filter semantics remain unconfirmed; no live broker was accessed.
