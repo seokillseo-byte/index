@@ -11,14 +11,14 @@ age-keygen -o index-assist-backup-identity.txt
 age-keygen -y index-assist-backup-identity.txt
 ```
 
-The first command creates a private identity; protect it with owner-only permissions and store it separately from backups. The second prints its public recipient (the `age1...` value). Configure `BACKUP_AGE_RECIPIENTS` with a comma-separated list of at least two public recipients held by separate recovery custodians (for example, primary operations and independent disaster-recovery custody). The script also accepts the legacy single `BACKUP_AGE_RECIPIENT` variable when the plural variable is unset. The manifest records public recipients so operators can identify which recovery identities are needed. Each age recipient can independently decrypt the backup; this is multi-recipient recovery, NOT threshold cryptography or two-person approval. If dual control is required, enforce it in the secret manager/key-release process. Never place private identities in Git, the backup directory, a container image or the database VPS. Store them in an approved secret manager/offline recovery locations with controlled access and tested retrieval.
+The first command creates a private identity; protect it with owner-only permissions and store it separately from backups. The second prints its public recipient (the `age1...` value). Configure `BACKUP_AGE_RECIPIENTS` with a comma-separated list of at least two public recipients held by separate recovery custodians (for example, primary operations and independent disaster-recovery custody). The example uses `BACKUP_AGE_RECIPIENTS` to match the recommended multi-custodian setup. The script also accepts the legacy single `BACKUP_AGE_RECIPIENT` variable when the plural variable is unset. The manifest records public recipients so operators can identify which recovery identities are needed. Each age recipient can independently decrypt the backup; this is multi-recipient recovery, NOT threshold cryptography or two-person approval. If dual control is required, enforce it in the secret manager/key-release process. Never place private identities in Git, the backup directory, a container image or the database VPS. Store them in an approved secret manager/offline recovery locations with controlled access and tested retrieval.
 
 ## Backup
 
 ```bash
 BACKUP_DATABASE_URL='postgresql://...' \
 BACKUP_OUTPUT_DIR='/secure/backups/index-assist' \
-BACKUP_AGE_RECIPIENT='age1...' \
+BACKUP_AGE_RECIPIENTS='age1-primary...,age1-recovery...' \
 bash infra/postgres/backup.sh
 ```
 
