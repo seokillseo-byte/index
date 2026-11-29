@@ -20,8 +20,14 @@ case "$1 $2 $3" in
     printf '%s\n' "$3" >> "$MOCK_TOPICS"
     ;;
   "security user list")
-    printf 'USER MECHANISM\n'
-    cat "$MOCK_USERS"
+    if [[ "${MOCK_USER_LIST_FORMAT:-valid}" == "missing-header" ]]; then
+      cat "$MOCK_USERS"
+    elif [[ "${MOCK_USER_LIST_FORMAT:-valid}" == "malformed-row" ]]; then
+      printf 'USER MECHANISM\nmalformed-user-record-with-extra-column\n'
+    else
+      printf 'USER MECHANISM\n'
+      cat "$MOCK_USERS"
+    fi
     ;;
   "security user create")
     username="$4"
@@ -174,6 +180,8 @@ done
 awk '$1 == "index-assist-crawler" { $2 = "PLAIN" } { print }' "$MOCK_USERS" > "$TMP/users.with-wrong-mechanism"
 mv "$TMP/users.with-wrong-mechanism" "$MOCK_USERS"
 expect_rejected 'existing service principal with non-SCRAM mechanism' env
+expect_rejected 'unrecognized user-list header' env MOCK_USER_LIST_FORMAT=missing-header
+expect_rejected 'malformed user-list row' env MOCK_USER_LIST_FORMAT=malformed-row
 awk '$1 == "index-assist-crawler" { $2 = "SCRAM-SHA-512" } { print }' "$MOCK_USERS" > "$TMP/users.with-scram-mechanism"
 mv "$TMP/users.with-scram-mechanism" "$MOCK_USERS"
 
