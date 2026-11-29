@@ -221,3 +221,4 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [x] Secure Compose first-start bootstrap refuses an Admin username that does not match the configured bootstrap superuser.
 - [x] Secure Compose merged-config test asserts bootstrap Admin API authentication, superuser identity and runtime guard.
 - [ ] Execute the secure overlay against a disposable non-production Redpanda v26.3.1 broker and verify authenticated bootstrap/healthcheck/provisioning behavior.
+\n\n## Secure Redpanda provisioning command coverage\n\n- [x] Provisioning mock verifies SCRAM user creation includes a non-empty password and SCRAM-SHA-512 mechanism.\n- [x] Provisioning mock retains repeat-safe topic/user/ACL coverage and invalid TLS/SASL/secret rejection.\n- [ ] Run the provisioning script against a disposable non-production Redpanda v26.3.1 broker and verify real TLS/SCRAM/ACL behavior.\n
