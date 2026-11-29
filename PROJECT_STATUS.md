@@ -224,3 +224,8 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Fixed a provisioning idempotency gap: existing service usernames are now reusable only when their reported mechanism is `SCRAM-SHA-512`; a same-name principal with another mechanism causes a fail-closed error.
 - Added a mock negative-path regression for an existing `PLAIN` crawler principal. The fixture restores the expected SCRAM record before the final no-mutation checks.
 - This is source-level hardening only. The mock test has not been executed locally in this environment, latest CI remains unconfirmed, and live `rpk` output/ACL enforcement is still a non-production release gate.
+
+## 2026-11-29 — Redpanda CLI output compatibility qualification
+- Source and mock regression for non-SCRAM existing-principal rejection are present.
+- Upstream `rpk security user list` documentation lists supported output formats but does not define the exact text table schema assumed by the new parser. The mock's `USER MECHANISM` shape is not evidence of real CLI compatibility.
+- This check remains fail-closed, but its idempotent existing-user path must be validated against the pinned Redpanda v26.3.1 CLI in disposable non-production before release. No live broker or local test was run in this turn.
