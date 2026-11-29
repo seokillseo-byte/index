@@ -1,3 +1,9 @@
+## 2026-11-29 — Secure Redpanda bootstrap identity consistency
+
+- Added a fail-fast guard in the secure Compose broker startup so `REDPANDA_ADMIN_USER` must match the `index-assist-admin` superuser declared by the first-start bootstrap template.
+- Extended the merged-Compose regression test to verify the bootstrap Admin API authentication setting, superuser identity and runtime guard.
+- CI execution on the new checkpoint and live broker validation remain outstanding.
+
 ## 2026-11-28 — Preserve runtime bootstrap switch and command substitution
 
 - Escaped the bootstrap flag and password command substitution in the secure Compose command so Compose passes them to the container shell rather than evaluating them during host-side interpolation.
