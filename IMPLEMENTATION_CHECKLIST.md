@@ -254,3 +254,12 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [x] Restore service-principal fixtures with the expected `SCRAM-SHA-512` record format.
 - [ ] Confirm CI execution on the corrected latest checkpoint.
 - [ ] Run live non-production Redpanda TLS/SCRAM/ACL and recovery validation.
+
+
+## SCRAM fixture follow-up audit (2026-11-29)
+
+- [x] Ensure the outbox principal is restored with its SCRAM-SHA-512 mechanism after empty-secret negative tests.
+- [x] Remove crawler/provider mock users by matching the username field, not the complete two-column record.
+- [x] Re-fetch the test source and confirm no stale one-column principal cleanup remains in the reviewed fixture paths.
+- [ ] Confirm the updated mock executes successfully in CI on the latest branch head.
+- [ ] Run live non-production Redpanda TLS/SCRAM/ACL and recovery validation.
