@@ -334,3 +334,11 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Reviewed the current CI workflow: it has pull-request and feature-branch push triggers plus manual dispatch; Node job runs typecheck/build/Jest, Redis service integration, YAML/Compose and Redpanda mocks, backup/restore mocks and shell syntax; crawler job runs Go race/vet; database job applies migrations and tenant/auth regression SQL.
 - Reconciled release gates: live Redpanda v26.3.1 CLI/user-list schema and TLS/SCRAM/ACL allow/deny checks; service restart/recovery and cold-copy volume upgrade/rollback; PostgreSQL off-site backup/key retrieval/restore drill; non-production queue capacity/backpressure/failure recovery; Google/Bing provider-account E2E; deployed Redis outage test; observability/alert delivery; independent security/dependency review; production VPS/HTTPS/DNS only after approval.
 - Existing docs and mocks are preparation/static coverage only. No live broker, VPS, PostgreSQL restore target, provider credentials, benchmark hardware or alert receiver was accessed. No production readiness or 1M URLs/day claim is made.
+
+
+## 2026-11-29 — CI supply-chain hardening
+
+- Pinned all four external GitHub Actions in `.github/workflows/ci.yml` to immutable upstream commit SHAs: checkout v4, pnpm/action-setup v4, setup-node v4 and setup-go v5. The GitHub API confirmed the three direct commit signatures as valid and the pnpm v4 annotated tag signature as valid, resolving to its commit target.
+- Set checkout `persist-credentials: false`; the workflow only needs read access to source and does not push changes.
+- This closes the repository's mutable-action-tag finding for the current workflow. It does not replace periodic reviewed SHA updates, dependency/SBOM scanning or independent security sign-off.
+- The workflow change has not yet been validated by a new CI run. No local tests, production infrastructure, secrets or live services were accessed.
