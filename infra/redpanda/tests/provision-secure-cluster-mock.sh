@@ -169,6 +169,14 @@ for spec in 'crawler:index-assist-crawler:CRAWLER_PASSWORD_FILE' 'provider:index
   expect_rejected "empty $service service password file" env "$variable=$TMP/empty-$service.pass"
   printf '%s SCRAM-SHA-512\n' "$principal" >> "$MOCK_USERS"
 done
+
+# An existing principal with the wrong mechanism must not be accepted as SCRAM.
+awk '$1 == "index-assist-crawler" { $2 = "PLAIN" } { print }' "$MOCK_USERS" > "$TMP/users.with-wrong-mechanism"
+mv "$TMP/users.with-wrong-mechanism" "$MOCK_USERS"
+expect_rejected 'existing service principal with non-SCRAM mechanism' env
+awk '$1 == "index-assist-crawler" { $2 = "SCRAM-SHA-512" } { print }' "$MOCK_USERS" > "$TMP/users.with-scram-mechanism"
+mv "$TMP/users.with-scram-mechanism" "$MOCK_USERS"
+
 chmod 000 "$TMP/ca.crt"
 expect_rejected 'unreadable CA file' env
 chmod 600 "$TMP/ca.crt"
