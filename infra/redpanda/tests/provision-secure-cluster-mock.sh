@@ -158,11 +158,11 @@ printf 'index-assist-outbox SCRAM-SHA-512\n' >> "$MOCK_USERS"
 awk '$1 != "index-assist-outbox"' "$MOCK_USERS" > "$TMP/users.without.outbox"
 mv "$TMP/users.without.outbox" "$MOCK_USERS"
 expect_rejected 'empty outbox service password file' env OUTBOX_PASSWORD_FILE="$TMP/empty-service.pass"
-printf 'index-assist-outbox\n' >> "$MOCK_USERS"
+printf 'index-assist-outbox SCRAM-SHA-512\n' >> "$MOCK_USERS"
 # Exercise the crawler/provider environment-to-secret mappings as well.
 for spec in 'crawler:index-assist-crawler:CRAWLER_PASSWORD_FILE' 'provider:index-assist-provider:PROVIDER_PASSWORD_FILE'; do
   IFS=: read -r service principal variable <<< "$spec"
-  grep -Fxv "$principal" "$MOCK_USERS" > "$TMP/users.without.service"
+  awk -v target="$principal" '$1 != target' "$MOCK_USERS" > "$TMP/users.without.service"
   mv "$TMP/users.without.service" "$MOCK_USERS"
   expect_rejected "missing $service service password file" env "$variable=$TMP/missing-$service.pass"
   : > "$TMP/empty-$service.pass"
