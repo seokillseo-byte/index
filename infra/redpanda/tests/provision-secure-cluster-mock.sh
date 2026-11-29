@@ -72,7 +72,7 @@ case "$1 $2 $3" in
       echo "topic/group ACL lookup must require literal resource matching" >&2
       exit 3
     fi
-    grep -Fxq "$principal|$operation|$resource_type|$resource|$host_filter" "$MOCK_ACLS" && printf '%s\\n' "$principal" || true
+    grep -Fxq "$principal|$operation|$resource_type|$resource|$host_filter" "$MOCK_ACLS" && printf '%s\n' "$principal" || true
     ;;
   "security acl create")
     principal=''; resource_type=''; resource=''; operation=''
