@@ -229,3 +229,11 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Source and mock regression for non-SCRAM existing-principal rejection are present.
 - Upstream `rpk security user list` documentation lists supported output formats but does not define the exact text table schema assumed by the new parser. The mock's `USER MECHANISM` shape is not evidence of real CLI compatibility.
 - This check remains fail-closed, but its idempotent existing-user path must be validated against the pinned Redpanda v26.3.1 CLI in disposable non-production before release. No live broker or local test was run in this turn.
+
+
+## 2026-11-29 — Redpanda user-list parser fail-closed hardening
+
+- The secure provisioner now validates the `rpk security user list --format text` header and requires exactly two fields in each non-empty row before deciding whether a service principal exists.
+- Unknown/malformed output now aborts provisioning before user creation rather than being interpreted as an empty user list.
+- Added mock rejection cases for a missing header and malformed row. These tests are source changes wired into Node CI; execution on the latest commit is not yet confirmed.
+- This does not establish the real v26.3.1 CLI output schema. Actual non-production CLI capture remains required; no broker was started or accessed.
