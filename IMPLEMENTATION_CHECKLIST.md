@@ -302,3 +302,6 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 
 - [x] Reject a wrong header name separately from a missing header; reject duplicate principal rows with conflicting SCRAM mechanisms.
 - [ ] Confirm CI on `e46510e80ceb984bbbde7a67c1a9f00230ba9500`; current workflow/status lookup returned no entries.
+
+- [ ] Confirm a passing CI run for the current branch head; latest workflow/status lookup returned no entries.
+- [ ] Capture the actual user-list text output from pinned Redpanda v26.3.1 on disposable non-production infrastructure; reconcile the parser only against that evidence.
