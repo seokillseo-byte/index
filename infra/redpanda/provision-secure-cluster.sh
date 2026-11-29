@@ -22,9 +22,14 @@ ensure_topic() {
 ensure_user() {
   username="$1"
   password_file="$2"
-  if rpk security user list --format text | awk -v target="$username" '$1 == target { found=1 } END { exit !found }'; then
-    echo "SCRAM principal already exists; keeping its current credential: $username"
+  users="$(rpk security user list --format text)"
+  if printf '%s\\n' "$users" | awk -v target="$username" '$1 == target && $2 == "SCRAM-SHA-512" { found=1 } END { exit !found }'; then
+    echo "SCRAM-SHA-512 principal already exists; keeping its current credential: $username"
     return 0
+  fi
+  if printf '%s\\n' "$users" | awk -v target="$username" '$1 == target { found=1 } END { exit !found }'; then
+    echo "Existing principal does not use SCRAM-SHA-512: $username" >&2
+    exit 1
   fi
   [ -r "$password_file" ] && [ -s "$password_file" ] || { echo "Missing or unreadable SCRAM password file for $username" >&2; exit 1; }
   password="$(cat "$password_file")"
