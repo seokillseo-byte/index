@@ -373,3 +373,5 @@
 
 - Completed fail-closed handling and mock coverage for empty output, missing/unknown header and malformed records; reconciled runbook, status, checklist and changelog.
 - Final documentation checkpoint: `a8aad77643fdb17c72967d1b46a7fb679fbe2ab6`. GitHub reports PR #6 open/unmerged/not mergeable, 478 ahead and 1 behind main. Available workflow/status lookup returned no entries; CI is unconfirmed.
+
+- Hardened the user-list parser further to reject duplicate principal rows; added a matching mock regression. No claim of real CLI schema compatibility is made.
