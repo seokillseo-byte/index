@@ -255,3 +255,6 @@ Next: provision actual non-production certificates and secret files, bring up th
 - CI workflow includes the secure provisioning mock test and push trigger for this branch. However, workflow-run and combined-status lookups for the latest checkpoint returned no entries; CI execution is unconfirmed.
 - PR #6 remains open/unmerged and GitHub reports mergeable=false. Current compare: 487 commits ahead and 1 behind main. No merge/rebase/deployment was performed.
 - Real Redpanda v26.3.1 CLI output and non-production broker validation remain outstanding.
+
+
+- Additional regression precision: mock coverage now separately rejects a missing header, an unexpected header name, malformed rows, empty output, and duplicate principal rows with conflicting mechanisms. The source comment now describes the header as the fixture's expected contract, not as an upstream-observed schema.
