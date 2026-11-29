@@ -452,3 +452,10 @@
 - CI #504 passed on `ca792c682122fe293084db49bd17facadce7534f`. Workflow-run and combined-status queries for current HEAD returned no entries, so current-head CI is unconfirmed.
 - Updated release tracking to distinguish source/mock preparation from live operational evidence. Remaining gates include Redpanda v26.3.1 CLI/TLS/SCRAM/ACL/recovery, cold-copy volume upgrade/rollback, off-site backup/key recovery/restore drill, non-production queue and worker benchmarks, provider-account E2E, Redis outage drill, observability/alert delivery, independent security review and approved production VPS/HTTPS/DNS validation.
 - No local tests, live broker, VPS, database restore, provider calls, benchmark, production deployment, merge/rebase or secret change was performed.
+
+
+## 2026-11-29 — CI supply-chain hardening
+
+- Replaced mutable action tags in `.github/workflows/ci.yml` with immutable SHAs for actions/checkout v4, pnpm/action-setup v4, actions/setup-node v4 and actions/setup-go v5. Resolved upstream Git refs through GitHub; GitHub reports valid signatures for the referenced commits and pnpm annotated tag.
+- Set checkout `persist-credentials: false` to avoid retaining the read-only workflow token in the local Git config.
+- CI for this change is pending; the current workflow-run/status wrappers do not yet provide a confirmed run. This is not a complete dependency audit or independent security approval.
