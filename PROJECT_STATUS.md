@@ -197,3 +197,9 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Static review of the exact user-matrix test found that the negative-path fixture cleanup still matched old one-column mock user records after the mock was upgraded to record `username mechanism`.
 - Corrected all service-principal removal/restoration paths to match the username field and restore `SCRAM-SHA-512` records. This prevents the new exact-user assertion format from invalidating the existing negative-path tests.
 - No production behavior changed. No local test execution or live broker validation was claimed.
+
+## 2026-11-29 — Explicit Redpanda deny-test matrix prepared
+
+- Expanded the Kafka security runbook with an explicit live negative-test matrix for cross-topic reads/writes, cross-consumer-group reads, topic creation/cluster-admin operations and wildcard/superuser ACL inspection.
+- Updated the implementation checklist to track this runtime-test preparation separately from the actual environment-dependent execution.
+- No broker, VPS, credentials, certificates or persistent volumes were accessed. Runtime TLS/SCRAM/ACL enforcement, restart/recovery and cold-copy volume upgrade/rollback remain outstanding.
