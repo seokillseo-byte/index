@@ -341,3 +341,7 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [x] Regression scenario proves a host-restricted grant does not satisfy the wildcard-host lookup and that a separate wildcard grant is added.
 - [ ] Confirm CI on latest branch head `7be963dc79bea647f106b7c13226d9a0ac31d113`; available workflow/status lookups returned no entries.
 - [ ] Verify actual `rpk security acl list --allow-host "*"` behavior and export on disposable Redpanda v26.3.1.
+
+
+- [x] Corrected the ACL-list mock's output newline escape so its simulated CLI response uses a real line terminator, consistent with the user-list and ACL-create fixtures.
+- [ ] Confirm this test-only correction in GitHub Actions on the resulting branch head.
