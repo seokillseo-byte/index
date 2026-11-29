@@ -399,3 +399,21 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [ ] Deployed multi-instance Redis outage/recovery drill; metrics/logging/alert thresholds, owners and alert-delivery test.
 - [ ] Independent security/dependency/SBOM review and sign-off.
 - [ ] Production VPS/HTTPS/DNS only after all gates and explicit approval; 1,000,000 URLs/day remains unproven until measured end-to-end capacity exists.
+
+
+## Current operational checkpoint — 2026-11-29
+
+- [x] Re-verify PR #6: OPEN, unmerged, `mergeable=false`; branch diverged 555 ahead / 1 behind main.
+- [x] Query workflow runs and combined status for HEAD `bdc7171f0dd308235845a2535f9e9ce55a7f0320`; both returned empty arrays, so latest-head CI is unconfirmed.
+- [x] Re-review Redpanda, backup/restore, benchmark and observability operational runbooks.
+- [x] Align backup runbook example with multi-recipient `BACKUP_AGE_RECIPIENTS` configuration.
+- [x] Clarify that secure Redpanda overlay and CI mocks do not establish live broker or monitoring evidence.
+- [ ] Obtain confirmed passing CI on the latest documentation HEAD.
+- [ ] Capture and validate real Redpanda v26.3.1 user-list CLI output; then execute TLS/SCRAM, positive/negative ACL, bad-credential/CA and restart/recovery tests.
+- [ ] Perform cold-copy volume upgrade/rollback rehearsal without touching the legacy volume.
+- [ ] Complete off-site encrypted backup, approved retention, independent key retrieval and non-production PostgreSQL restore drill.
+- [ ] Run dedicated queue benchmark, sustained backpressure and worker failure/recovery tests; collect host CPU/IO and connection saturation.
+- [ ] Run Google/Bing provider E2E and deployed multi-instance Redis outage/recovery tests.
+- [ ] Deploy approved observability, define thresholds/owners, and verify alert delivery.
+- [ ] Obtain independent security/dependency/SBOM review and sign-off.
+- [ ] Production VPS/HTTPS/DNS only after release gates and explicit approval; 1M URLs/day remains unproven.
