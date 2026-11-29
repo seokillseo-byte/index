@@ -483,3 +483,13 @@
 - Re-reviewed secure Redpanda parser, backup/restore, benchmark and observability runbooks. The parser's `USER MECHANISM` output contract remains fixture-defined until captured from the pinned v26.3.1 CLI. Backup documentation now uses the plural age-recipient variable in its example, matching the recommended multi-custodian configuration; it still requires off-site replication, key retrieval and a real restore drill.
 - Clarified observability documentation: secure Redpanda overlay and CI/mock coverage are not live broker/monitoring evidence; base development Compose remains on EOL plaintext v24.3.7.
 - No live broker, external backup destination, key custodian, PostgreSQL restore target, benchmark host, provider account, Redis deployment or alert receiver was available. No local tests, live operational tests, production deployment, secret changes, merge/rebase or destructive operation is claimed.
+
+
+## 2026-11-29 — CI #560 passed and release gates reconciled
+
+- Updated the release process runbook to remove stale current-head CI status and describe the evidence required before production release.
+- CI #560 passed on `5af7009d78ef7b7017e1b21fe72d4fa321eec2c0`: https://github.com/seokillseo-byte/index/actions/runs/46257157179. Database, crawler and Node jobs all succeeded, including migrations/security regressions, Go race/vet, typecheck/build/Jest, Redis integration/recovery, backup/restore mocks, Redpanda provisioning/Compose mocks and shell syntax.
+- Reconciled `PROJECT_STATUS.md` and `IMPLEMENTATION_CHECKLIST.md` with the confirmed CI result and outstanding operational release gates.
+- CI does not establish live Redpanda CLI/parser compatibility, TLS/SCRAM/ACL enforcement, broker recovery, volume upgrade/rollback, off-site backup/restore, dedicated queue capacity, provider E2E, deployed Redis outage recovery, monitoring/alert delivery or independent security sign-off.
+- PR #6 remains open, unmerged and `mergeable=false`; no merge, rebase, production deployment, secrets change or destructive operation was performed.
+- The 1,000,000 URLs/day target remains unproven pending measured end-to-end capacity.
