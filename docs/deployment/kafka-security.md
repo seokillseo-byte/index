@@ -207,3 +207,5 @@ The provisioner now refuses to create service principals unless `rpk security us
 
 
 The parser also rejects duplicate principal rows rather than accepting an ambiguous mechanism record. The mock suite includes a duplicate-principal case.
+
+The parser regression fixture now distinguishes a missing header from an unexpected header name and includes conflicting duplicate rows for one principal (SCRAM-SHA-512 plus PLAIN). Both ambiguous cases must abort before user provisioning. This still validates only the parser's defensive contract, not the pinned CLI's real output.
