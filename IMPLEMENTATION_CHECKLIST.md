@@ -332,3 +332,12 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [x] Seed a host-restricted ACL and verify provisioning adds a separate wildcard-host grant instead of accepting the restricted grant as equivalent.
 - [ ] Confirm this regression in GitHub Actions on the resulting branch checkpoint.
 - [ ] Validate host-filter behavior and full ACL export against a disposable Redpanda v26.3.1 broker.
+
+
+## ACL host-filter regression checkpoint (2026-11-29)
+
+- [x] Mock ACL records now include host identity; the ACL-list mock matches principal, operation, resource and host filter.
+- [x] Mock ACL creation records the wildcard host granted by the provisioner.
+- [x] Regression scenario proves a host-restricted grant does not satisfy the wildcard-host lookup and that a separate wildcard grant is added.
+- [ ] Confirm CI on latest branch head `7be963dc79bea647f106b7c13226d9a0ac31d113`; available workflow/status lookups returned no entries.
+- [ ] Verify actual `rpk security acl list --allow-host "*"` behavior and export on disposable Redpanda v26.3.1.
