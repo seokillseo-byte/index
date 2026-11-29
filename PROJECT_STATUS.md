@@ -211,3 +211,11 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Updated the outbox restoration to `index-assist-outbox SCRAM-SHA-512` and changed crawler/provider removal to match the first field (username), preserving the mechanism column.
 - Re-fetched the updated test source and confirmed the reviewed cleanup paths now consistently use the two-column record format. This is source inspection only; no shell test or CI pass is claimed.
 - Live Redpanda TLS/SCRAM/ACL, restart/recovery and cold-copy volume upgrade/rollback remain environment-dependent release gates.
+
+
+## 2026-11-29 — Latest branch and CI checkpoint
+
+- Latest PR #6 head after fixture and documentation corrections: `763c2988a939c55aee691a2147f9d828eb65e327` on `feature/provider-job-engine`.
+- GitHub reports PR #6 OPEN, unmerged and `mergeable=false`. Compare against `main`: 453 commits ahead, 1 behind (diverged).
+- The available commit workflow-run and combined-status lookups returned empty results for this PR head. CI is **unconfirmed**, not passed.
+- No local shell/test execution, live broker, VPS, credentials, certificate, persistent volume, merge, rebase or production deployment was performed.
