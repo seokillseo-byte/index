@@ -203,3 +203,11 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Expanded the Kafka security runbook with an explicit live negative-test matrix for cross-topic reads/writes, cross-consumer-group reads, topic creation/cluster-admin operations and wildcard/superuser ACL inspection.
 - Updated the implementation checklist to track this runtime-test preparation separately from the actual environment-dependent execution.
 - No broker, VPS, credentials, certificates or persistent volumes were accessed. Runtime TLS/SCRAM/ACL enforcement, restart/recovery and cold-copy volume upgrade/rollback remain outstanding.
+
+
+## 2026-11-29 — Final SCRAM fixture format audit
+
+- A follow-up read of the current mock source found two stale fixture operations left after the earlier mechanism-format change: outbox restoration without its mechanism, and crawler/provider cleanup matching a one-column record.
+- Updated the outbox restoration to `index-assist-outbox SCRAM-SHA-512` and changed crawler/provider removal to match the first field (username), preserving the mechanism column.
+- Re-fetched the updated test source and confirmed the reviewed cleanup paths now consistently use the two-column record format. This is source inspection only; no shell test or CI pass is claimed.
+- Live Redpanda TLS/SCRAM/ACL, restart/recovery and cold-copy volume upgrade/rollback remain environment-dependent release gates.
