@@ -91,6 +91,7 @@ ruby -e '
   abort "bootstrap Admin API auth must be enabled" unless bootstrap["admin_api_require_auth"] == true
 
   broker_start = broker.fetch("command").join("\\n")
+  abort "bootstrap must defer REDPANDA_ADMIN_USER expansion to the container shell" unless broker_start.include?("${REDPANDA_ADMIN_USER}")
   abort "bootstrap must enforce the configured secure superuser name" unless broker_start.include?("REDPANDA_ADMIN_USER") && broker_start.include?("index-assist-admin")
   %w[ca.crt broker.crt broker.key admin.crt admin.key].each do |file|
     abort "broker startup must require readable, non-empty certificate material: #{file}" unless broker_start.include?("/etc/redpanda/certs/#{file}") && broker_start.include?("test -r") && broker_start.include?("test -s")
