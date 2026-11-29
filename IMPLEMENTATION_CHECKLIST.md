@@ -289,3 +289,6 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [x] Make secure Redpanda user provisioning fail closed when `rpk security user list --format text` has an empty output, an unexpected header or malformed row; add mock rejection coverage for both cases.
 - [ ] Capture and verify the actual user-list output from the pinned Redpanda v26.3.1 CLI on a disposable non-production broker before relying on the parser.
 - [ ] Confirm CI for the latest source and documentation checkpoint; the available workflow/status wrapper may not expose push-triggered runs.
+
+- [x] Reject empty, header-mismatched and malformed `rpk security user list --format text` output before provisioning; matching mock cases are present in the feature branch.
+- [ ] Latest checkpoint `a8aad77643fdb17c72967d1b46a7fb679fbe2ab6`: confirm push-triggered CI; workflow/status lookup returned no entries, so no pass is claimed.
