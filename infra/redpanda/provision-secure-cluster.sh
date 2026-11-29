@@ -24,7 +24,7 @@ ensure_user() {
   password_file="$2"
   users="$(rpk security user list --format text)"
   # The pinned CLI's text schema is not documented upstream. Require the exact
-  # header and two-column rows observed by the fixture; unknown output fails closed.
+  # header and two-column rows expected by the regression fixture; unknown output fails closed.
   if ! parsed_users="$(printf '%s\n' "$users" | awk '
     NR == 1 { if (NF != 2 || $1 != "USER" || $2 != "MECHANISM") exit 2; next }
     NF == 0 { next }
