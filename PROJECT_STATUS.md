@@ -8,7 +8,7 @@ Updated: 2026-11-29
 - Capacity target: 32 vCPU / 64 GB RAM / 2 TB NVMe / 1 Gbps; this is a target specification, not a measured throughput result.
 - Main baseline: `568e00af228c64249f5da6e4ec22f29e6cbe10be`.
 - Active implementation branch: `feature/provider-job-engine`.
-- Latest explicitly evidenced passing CI checkpoint is `ca792c682122fe293084db49bd17facadce7534f` (CI #504); CI for the current branch head is unconfirmed by the available workflow/status lookups. CI #340 passed on `e8775af48a90e4a9772ad676c1ae2899a20f753f` for secure Redpanda source/provisioning tests; CI #341 and #346 passed subsequent documentation checkpoints. CI #306 previously validated multi-recipient age encryption/decryption with two independent identities. All three jobs passed at each latest checkpoint. The storage client is lifecycle-managed, readiness checks PostgreSQL and Redis, and Compose avoids interpolating the Redis password into command arguments.
+- Latest confirmed CI is #560 on `5af7009d78ef7b7017e1b21fe72d4fa321eec2c0` (all database, crawler and Node jobs passed): https://github.com/seokillseo-byte/index/actions/runs/46257157179. Earlier CI #504/#340/#341/#346 checkpoints remain historical evidence only. CI #306 previously validated multi-recipient age encryption/decryption with two independent identities. All three jobs passed at each latest checkpoint. The storage client is lifecycle-managed, readiness checks PostgreSQL and Redis, and Compose avoids interpolating the Redis password into command arguments.
 - Review PR #6 remains open and unmerged.
 - GitHub reports the branch remains diverged from main by one main-only commit that overlaps provider-engine files; PR mergeable=false. Ahead count changes as this long-running feature branch receives incremental commits. Do not rebase or merge automatically; review the effective diff before integration.
 - No local working-tree status is available in this workflow; this status reflects GitHub branch/PR data only.
@@ -366,3 +366,12 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Re-reviewed secure Redpanda parser, backup/restore, benchmark and observability runbooks. The parser's `USER MECHANISM` output contract remains fixture-defined until captured from the pinned v26.3.1 CLI. Backup documentation now uses the plural age-recipient variable in its example, matching the recommended multi-custodian configuration; it still requires off-site replication, key retrieval and a real restore drill.
 - Clarified observability documentation: secure Redpanda overlay and CI/mock coverage are not live broker/monitoring evidence; base development Compose remains on EOL plaintext v24.3.7.
 - No live broker, external backup destination, key custodian, PostgreSQL restore target, benchmark host, provider account, Redis deployment or alert receiver was available. No local tests, live operational tests, production deployment, secret changes, merge/rebase or destructive operation is claimed.
+
+
+## 2026-11-29 — CI #560 and release-process correction
+
+- Updated `docs/deployment/release-process.md` to remove stale claims that current-head CI was unconfirmed and to establish an ordered, evidence-based release gate sequence.
+- CI #560 passed on `5af7009d78ef7b7017e1b21fe72d4fa321eec2c0`: https://github.com/seokillseo-byte/index/actions/runs/46257157179. All three jobs completed successfully: database migrations/security regressions, crawler Go race/vet, and Node typecheck/build/Jest plus Redis integration/recovery, backup/restore mocks, Redpanda provisioning/Compose mocks and shell syntax.
+- This confirms repository CI only. It does not prove a live Redpanda v26.3.1 CLI schema, TLS/SCRAM/ACL behavior, volume upgrade/rollback, off-site backup/restore, dedicated queue capacity, provider E2E, deployed Redis outage recovery or alert delivery.
+- PR #6 remains OPEN, unmerged and `mergeable=false`; at the verified comparison it was 561 commits ahead and 1 behind `main`. No merge/rebase/deployment/secrets change was performed.
+- No evidence currently proves 1,000,000 URLs/day. Keep production release blocked on the outstanding gates below.
