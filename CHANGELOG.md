@@ -398,3 +398,10 @@
 
 - Added separate missing/wrong header cases and conflicting-mechanism duplicate principal regression; clarified that the expected output schema is fixture-defined pending real v26.3.1 capture.
 - Latest status refresh records PR #6 still open/unmerged/not mergeable and CI unconfirmed by available workflow/status lookup. No live broker, VPS, restore or benchmark was run.
+
+
+## 2026-11-29 — CI #504 repaired secure Compose mock
+
+- Diagnosed #502/#503 from GitHub Actions job logs: Ruby's `ARGV.fetch(0)` failed because the merged Compose YAML path was not passed to the validator.
+- Updated `infra/redpanda/tests/compose-secure-config-mock.sh` to pass `$TMP/compose.merged.yml` explicitly.
+- CI #504 passed all Node, database and crawler jobs on `ca792c682122fe293084db49bd17facadce7534f`. No live broker validation is implied.
