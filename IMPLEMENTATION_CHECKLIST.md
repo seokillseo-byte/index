@@ -233,6 +233,12 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [ ] Rehearse restart/recovery and disposable cold-copy volume upgrade/rollback.
 
 
+## Live Redpanda deny-test matrix preparation (2026-11-29)
+
+- [x] Document explicit denied cross-topic reads/writes and cross-consumer-group access that must be verified with application credentials.
+- [x] Document the requirement to reject topic creation/cluster-admin operations for application principals and to inspect the live ACL export for wildcard/superuser grants.
+- [ ] Execute these positive/negative checks against disposable non-production Redpanda.
+
 ## Current secure Redpanda checkpoint (2026-11-29)
 
 - [x] Exact mock assertion for the three application SCRAM-SHA-512 principals.
