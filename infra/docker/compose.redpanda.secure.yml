@@ -12,9 +12,10 @@ services:
         test -r /etc/redpanda/certs/broker.key && test -s /etc/redpanda/certs/broker.key || { echo "Redpanda requires readable, non-empty broker.key" >&2; exit 1; }
         test -r /etc/redpanda/certs/admin.crt && test -s /etc/redpanda/certs/admin.crt || { echo "Redpanda requires readable, non-empty admin.crt" >&2; exit 1; }
         test -r /etc/redpanda/certs/admin.key && test -s /etc/redpanda/certs/admin.key || { echo "Redpanda requires readable, non-empty admin.key" >&2; exit 1; }
-        if [ "$${REDPANDA_BOOTSTRAP_ONCE:-0}" = "1" ]; then
+        if [ "${REDPANDA_BOOTSTRAP_ONCE:-0}" = "1" ]; then
+          [ "${REDPANDA_ADMIN_USER}" = "index-assist-admin" ] || { echo "REDPANDA_ADMIN_USER must match the secure bootstrap superuser" >&2; exit 1; }
           [ -r /run/secrets/redpanda-admin-password ] || { echo "Redpanda cannot read the Admin bootstrap password secret" >&2; exit 1; }
-          password="$$(cat /run/secrets/redpanda-admin-password)"
+          password="$(cat /run/secrets/redpanda-admin-password)"
           [ "$${#password}" -ge 32 ] || { echo "Admin password must be at least 32 characters" >&2; exit 1; }
           case "$$password" in *:*) echo "Admin password must not contain ':'" >&2; exit 1 ;; esac
           export RP_BOOTSTRAP_USER="$${REDPANDA_ADMIN_USER}:$${password}:SCRAM-SHA-512"
