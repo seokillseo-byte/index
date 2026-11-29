@@ -72,7 +72,7 @@ case "$1 $2 $3" in
       echo "topic/group ACL lookup must require literal resource matching" >&2
       exit 3
     fi
-    grep -Fxq "$principal|$operation|$resource_type|$resource" "$MOCK_ACLS" && printf '%s\\n' "$principal" || true
+    grep -Fxq "$principal|$operation|$resource_type|$resource|$host_filter" "$MOCK_ACLS" && printf '%s\\n' "$principal" || true
     ;;
   "security acl create")
     principal=''; resource_type=''; resource=''; operation=''
@@ -128,17 +128,17 @@ EOF
 diff -u <(sort "$MOCK_USERS") "$TMP/expected-users"
 
 cat > "$TMP/expected-acls" <<'EOF'
-User:index-assist-crawler|describe|topic|url.ingestion
-User:index-assist-crawler|read|group|index-assist-crawler-v1
-User:index-assist-crawler|read|topic|url.ingestion
-User:index-assist-outbox|describe|topic|provider.jobs
-User:index-assist-outbox|describe|topic|url.ingestion
-User:index-assist-outbox|idempotentwrite|cluster|kafka-cluster
-User:index-assist-outbox|write|topic|provider.jobs
-User:index-assist-outbox|write|topic|url.ingestion
-User:index-assist-provider|describe|topic|provider.jobs
-User:index-assist-provider|read|group|index-assist-provider-v1
-User:index-assist-provider|read|topic|provider.jobs
+User:index-assist-crawler|describe|topic|url.ingestion|*
+User:index-assist-crawler|read|group|index-assist-crawler-v1|*
+User:index-assist-crawler|read|topic|url.ingestion|*
+User:index-assist-outbox|describe|topic|provider.jobs|*
+User:index-assist-outbox|describe|topic|url.ingestion|*
+User:index-assist-outbox|idempotentwrite|cluster|kafka-cluster|*
+User:index-assist-outbox|write|topic|provider.jobs|*
+User:index-assist-outbox|write|topic|url.ingestion|*
+User:index-assist-provider|describe|topic|provider.jobs|*
+User:index-assist-provider|read|group|index-assist-provider-v1|*
+User:index-assist-provider|read|topic|provider.jobs|*
 EOF
 diff -u <(sort "$MOCK_ACLS") "$TMP/expected-acls"
 
@@ -208,6 +208,23 @@ mv "$TMP/users.with-scram-mechanism" "$MOCK_USERS"
 chmod 000 "$TMP/ca.crt"
 expect_rejected 'unreadable CA file' env
 chmod 600 "$TMP/ca.crt"
+
+# A host-restricted ACL must not satisfy a wildcard-host lookup. Keep the
+# restricted grant, then verify provisioning adds the separate wildcard grant.
+restricted_acl='User:index-assist-provider|read|topic|provider.jobs'
+grep -Fxq "$restricted_acl|*" "$MOCK_ACLS"
+grep -Fvx "$restricted_acl|*" "$MOCK_ACLS" > "$TMP/acls.without.wildcard"
+mv "$TMP/acls.without.wildcard" "$MOCK_ACLS"
+printf '%s|192.0.2.10\\n' "$restricted_acl" >> "$MOCK_ACLS"
+bash "$ROOT/infra/redpanda/provision-secure-cluster.sh"
+grep -Fxq "$restricted_acl|192.0.2.10" "$MOCK_ACLS"
+grep -Fxq "$restricted_acl|*" "$MOCK_ACLS"
+[[ "$(wc -l < "$MOCK_ACLS")" -eq 12 ]]
+# Remove only the synthetic restricted fixture; leave the newly provisioned
+# wildcard grant and restore the normal 11-entry baseline for later checks.
+grep -Fvx "$restricted_acl|192.0.2.10" "$MOCK_ACLS" > "$TMP/acls.without-restricted"
+mv "$TMP/acls.without-restricted" "$MOCK_ACLS"
+[[ "$(wc -l < "$MOCK_ACLS")" -eq 11 ]]
 
 # Invalid configurations must be rejected before mutating broker resources.
 [[ "$(wc -l < "$MOCK_TOPICS")" -eq 2 ]]
