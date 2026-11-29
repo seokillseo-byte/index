@@ -181,3 +181,12 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Strengthened `infra/redpanda/tests/provision-secure-cluster-mock.sh` so the mock now records the SCRAM mechanism used for each created application principal and compares the resulting three-user set against the expected SCRAM-SHA-512 identities.
 - Added an exact expected ACL-set comparison covering all 11 least-privilege ACL tuples, in addition to the existing count and repeat-run checks. This catches missing, extra or incorrectly scoped ACLs rather than only verifying that 11 entries were produced.
 - This remains static/mock validation. No live Redpanda broker, TLS/SCRAM handshake, denied-access test, restart/recovery test or volume migration was executed. CI execution on this new checkpoint remains to be confirmed.
+ 
+
+## 2026-11-29 — Verification checkpoint after exact ACL matrix coverage
+
+- Current branch head: `c2f530c5b8e5888902add0670d6480b14a68d88e`.
+- PR #6 remains open, unmerged and GitHub reports `mergeable=false`; branch comparison is 438 commits ahead and 1 behind `main`.
+- The available commit workflow-run lookup and combined-status lookup return no entries for this latest checkpoint. CI is therefore **unconfirmed**, not passed.
+- No local test execution, live Redpanda broker, VPS, production credentials, existing data volume, merge or rebase was performed.
+- Exact mock ACL/user coverage is now in place; the next gate is runtime non-production Redpanda validation.
