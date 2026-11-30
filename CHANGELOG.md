@@ -531,3 +531,10 @@
 - Corrected customer registration to stop creating session cookies from a response that intentionally contains no access/refresh tokens until email verification is complete.
 - Added the customer email-verification page and same-origin API proxies for verification and resend verification.
 - This preserves the provider-engine email-verification security boundary and removes a runtime integration mismatch introduced by the SaaS UI consolidation.
+
+
+## 2026-11-30 — Admin layout and public CMS listing reconciliation
+
+- Fixed duplicated nested admin navigation/layout on advertiser, campaign, creative and ad-slot pages by allowing action-data tables to render without a second AdminShell.
+- Replaced the disconnected public blog index placeholder with data from the existing published CMS posts API and a clear empty state.
+- Performed source-level API contract review across customer workspace, provider integration, billing, platform admin, CMS and ads routes. No local or live runtime test is claimed.
