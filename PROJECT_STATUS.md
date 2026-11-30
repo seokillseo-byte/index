@@ -433,3 +433,5 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Compose workload review confirmed the app/API healthcheck paths and the shared `index-assist-infrastructure_data` network naming align with the infrastructure Compose project name. This is source-level review only; Compose config/build/runtime were not executed.
 - Important remaining build/release gate: generate and commit a reviewed `pnpm-lock.yaml`, then restore frozen installs in all Dockerfiles and CI. Current non-frozen install is a temporary build unblocker, not reproducible dependency pinning.
 - No preview runtime, browser test, Docker build, typecheck or CI pass is claimed.
+
+- Updated `.github/workflows/ci.yml` push branch filters to include `aistudio-main`, so future pushes to the consolidated branch trigger the existing Node/database/crawler CI jobs. The workflow trigger configuration is committed; execution result for the resulting HEAD is not yet verified.
