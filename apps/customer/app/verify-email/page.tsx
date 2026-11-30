@@ -1,0 +1,13 @@
+'use client';
+import {FormEvent,useEffect,useState} from 'react';
+import Link from 'next/link';
+import {useSearchParams} from 'next/navigation';
+
+export default function VerifyEmail(){
+ const params=useSearchParams();
+ const [token,setToken]=useState(''),[email,setEmail]=useState(''),[message,setMessage]=useState(''),[error,setError]=useState(''),[loading,setLoading]=useState(false),[resending,setResending]=useState(false);
+ useEffect(()=>{const value=params.get('token');if(value)setToken(value);},[params]);
+ async function verify(e:FormEvent){e.preventDefault();setLoading(true);setError('');setMessage('');try{const r=await fetch('/api/verify-email',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({token})});const d=await r.json();if(!r.ok)throw new Error(d.message||'Xác minh email thất bại');setMessage('Email đã được xác minh. Bạn có thể đăng nhập workspace.');}catch(e){setError(e instanceof Error?e.message:'Không thể xác minh email');}finally{setLoading(false);}}
+ async function resend(e:FormEvent){e.preventDefault();setResending(true);setError('');setMessage('');try{const r=await fetch('/api/resend-verification',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email})});const d=await r.json();if(!r.ok)throw new Error(d.message||'Không thể gửi lại email');setMessage('Nếu tài khoản tồn tại và chưa xác minh, email xác minh mới đã được xử lý.');}catch(e){setError(e instanceof Error?e.message:'Không thể gửi lại email');}finally{setResending(false);}}
+ return <main className="login-wrap"><div className="login-card"><div className="brand" style={{color:'#10213b'}}>INDEX ASSIST<small>SEO WORKSPACE</small></div><h1>Xác minh email</h1><p className="muted">Xác minh địa chỉ email trước khi đăng nhập.</p>{message&&<p>{message}</p>}{error&&<p className="error">{error}</p>}<form className="form-grid" onSubmit={verify}><label className="field">Mã xác minh<input value={token} onChange={e=>setToken(e.target.value)} required autoComplete="one-time-code"/></label><button className="primary" disabled={loading}>{loading?'Đang xác minh…':'Xác minh email'}</button></form><form className="form-grid" onSubmit={resend} style={{marginTop:20}}><label className="field">Email cần gửi lại<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required autoComplete="email"/></label><button className="secondary" disabled={resending}>{resending?'Đang gửi…':'Gửi lại email xác minh'}</button></form><p className="muted" style={{marginTop:20}}><Link href="/login">Quay lại đăng nhập</Link></p></div></main>;
+}
