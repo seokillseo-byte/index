@@ -4,7 +4,7 @@
 
 - Repository: `seokillseo-byte/index`
 - Consolidated branch: `aistudio-main`
-- Consolidated HEAD: `2c88bde8771075d977f8d2d6c989de90c7434160`
+- Consolidated HEAD: follow the live `aistudio-main` branch ref in GitHub; do not rely on a pinned SHA in this handoff because this document is updated alongside ongoing commits.
 - Base implementation branch: `feature/provider-job-engine`
 - Base HEAD before consolidation: `c49087d422b8d4b35a32cb23d6e24cbad90c911f`
 - PR #6 remains open and unmerged.
