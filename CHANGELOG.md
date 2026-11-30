@@ -499,3 +499,12 @@
 
 - Refactored secure Compose mock secret-mode normalization into a shared helper for integer and string YAML representations. This removes redundant nested conditions without changing tested broker/provisioner settings.
 - CI and live broker behavior remain unverified for this checkpoint; no local tests or live infrastructure were run.
+
+## 2026-11-30 — AI Studio consolidation
+
+- Created `aistudio-main` as the single continuation snapshot for AI Studio.
+- Combined the current provider-engine branch with the missing platform SaaS/admin/customer/public implementation.
+- Preserved newer provider, Redis, authentication/MFA, backup and secure Redpanda code.
+- Renumbered the imported platform-admin migrations to `0020` and `0021`.
+- Added `AI_STUDIO_HANDOFF.md` with import integrity rules and remaining release gates.
+- Fresh CI/runtime validation of the consolidated branch remains pending.
