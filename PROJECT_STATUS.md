@@ -1,16 +1,16 @@
 # Index Assist — Project Status
 
-Updated: 2026-11-29
+Updated: 2026-11-30
 
 ## Current implementation state
 
 - Product target: multi-tenant backlink URL discovery and indexing-workflow SaaS with Google and Bing provider integrations.
 - Capacity target: 32 vCPU / 64 GB RAM / 2 TB NVMe / 1 Gbps; this is a target specification, not a measured throughput result.
 - Main baseline: `568e00af228c64249f5da6e4ec22f29e6cbe10be`.
-- Active implementation branch: `feature/provider-job-engine`.
-- Latest confirmed CI is #560 on `5af7009d78ef7b7017e1b21fe72d4fa321eec2c0` (all database, crawler and Node jobs passed): https://github.com/seokillseo-byte/index/actions/runs/46257157179. Earlier CI #504/#340/#341/#346 checkpoints remain historical evidence only. CI #306 previously validated multi-recipient age encryption/decryption with two independent identities. All three jobs passed at each latest checkpoint. The storage client is lifecycle-managed, readiness checks PostgreSQL and Redis, and Compose avoids interpolating the Redis password into command arguments.
-- Review PR #6 remains open and unmerged.
-- GitHub reports the branch remains diverged from main by one main-only commit that overlaps provider-engine files; PR mergeable=false. Ahead count changes as this long-running feature branch receives incremental commits. Do not rebase or merge automatically; review the effective diff before integration.
+- Active consolidated implementation branch: `aistudio-main` (selectively based on provider-engine HEAD; 63 commits ahead of `feature/provider-job-engine`, 0 behind at the latest comparison).
+- The most recent confirmed CI checkpoint (#560 on `5af7009d78ef7b7017e1b21fe72d4fa321eec2c0`) is historical evidence for the provider-engine branch, not validation of the consolidated branch. Combined status and workflow-run lookups for the latest consolidated checkpoint `62565b01241c5084efe0c5c456cd21bdb4350051` returned empty arrays; current consolidated-branch CI is unconfirmed.
+- Consolidated scope now includes the public web/CMS, customer workspace, admin dashboard, billing/platform-admin APIs and existing provider-engine functionality. Route/source reconciliation has been performed, but browser/runtime validation remains outstanding.
+- Review PR #6 remains open and unmerged on the provider-engine line; do not merge or rebase it automatically into the consolidated branch. `aistudio-main` is the current integration workspace, not a production release branch.
 - No local working-tree status is available in this workflow; this status reflects GitHub branch/PR data only.
 
 ## Authentication and tenant isolation
