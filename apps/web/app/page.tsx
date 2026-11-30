@@ -12,7 +12,7 @@ export default function HomePage() {
       <div className="eyebrow">SEO intelligence platform</div>
       <h1>Know what search engines can discover.</h1>
       <p>Index Assist helps SEO teams organize tiered backlinks, diagnose crawlability issues, and monitor search visibility with evidence instead of guesswork.</p>
-      <div className="hero-actions"><Link className="button" href="/register">Create your workspace</Link><Link className="secondary" href="/features">Explore the platform</Link></div>
+      <div className="hero-actions"><Link className="button" href="https://app.index-assist.io.vn/register">Create your workspace</Link><Link className="secondary" href="/features">Explore the platform</Link></div>
     </section>
     <section className="feature-grid">{features.map(([title,description])=><article className="feature-card" key={title}><h2>{title}</h2><p>{description}</p></article>)}</section>
   </>;
