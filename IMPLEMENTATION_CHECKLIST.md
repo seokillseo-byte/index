@@ -465,3 +465,11 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [ ] Confirm fresh CI on the current aistudio-main HEAD.
 - [ ] Run the consolidated API/web/customer/admin stack in non-production and verify the visual/runtime preview.
 - [ ] Keep production release gates unchanged; no deployment or secret changes.
+
+
+## 2026-11-30 — Preview coherence fixes
+
+- [x] Replace stale admin entry placeholder with the existing platform overview dashboard.
+- [x] Replace stale customer entry placeholder with the existing workspace usage/billing summary dashboard.
+- [x] Fix public homepage signup CTA to the existing customer registration route.
+- [ ] Run the consolidated stack in non-production and verify the visual preview plus authenticated navigation.
