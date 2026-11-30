@@ -518,3 +518,5 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [ ] Manually dispatch the workflow on `aistudio-main`, inspect and commit the resulting `pnpm-lock.yaml`.
 - [ ] Restore `--frozen-lockfile` in all Dockerfiles and CI after the lockfile is committed.
 - [ ] Confirm a fresh CI pass and build all application images.
+
+- [x] Harden the lockfile workflow with a 20-minute job timeout, an exact pnpm 9.15.4 runtime assertion, and a non-empty lockfile check before artifact upload.
