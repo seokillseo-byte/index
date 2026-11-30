@@ -423,3 +423,13 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Verified the customer project list returns an array as expected, backlink list returns the summary/items shape consumed by the UI, and customer/admin proxy allowlists and API route prefixes match the controllers reviewed.
 - This remains source-level inspection and targeted source correction. No local build, browser session, authenticated runtime, live provider call, or production deployment was performed.
 - Live preview remains unavailable from the current repository-only execution context. Configured non-production app entrypoints are public website on port 3000, admin on 3001, customer on 3002, API on 4000; Caddy maps the configured hostnames in the deployment stack.
+
+
+## 2026-11-30 — Container build-context and workspace install audit
+
+- Confirmed the consolidated repository has no root `pnpm-lock.yaml`, while the web, customer and admin Dockerfiles previously ran `pnpm install --frozen-lockfile`; those image builds would fail before compiling the apps.
+- Changed those three Dockerfiles to `--no-frozen-lockfile`, matching the API image's current install policy so a non-production image build can proceed while dependency lock generation remains outstanding.
+- Added a root `.dockerignore` to prevent `.env` files, secret directories, local dependency trees, generated Next.js output, build artifacts and logs from entering Docker build contexts. Example env templates remain eligible for inclusion.
+- Compose workload review confirmed the app/API healthcheck paths and the shared `index-assist-infrastructure_data` network naming align with the infrastructure Compose project name. This is source-level review only; Compose config/build/runtime were not executed.
+- Important remaining build/release gate: generate and commit a reviewed `pnpm-lock.yaml`, then restore frozen installs in all Dockerfiles and CI. Current non-frozen install is a temporary build unblocker, not reproducible dependency pinning.
+- No preview runtime, browser test, Docker build, typecheck or CI pass is claimed.
