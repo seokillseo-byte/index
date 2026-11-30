@@ -1,4 +1,4 @@
-import {IsArray,IsBoolean,IsDateString,IsEmail,IsIn,IsInt,IsObject,IsOptional,IsString,IsUrl,IsUUID,Length,Max,MaxLength,Matches,Min} from 'class-validator';
+import {IsArray,IsBoolean,IsDateString,IsEmail,IsIn,IsInt,IsObject,IsOptional,IsString,IsUrl,IsUUID,Length,MaxLength,Matches,Min} from 'class-validator';
 export class UpdateTenantStatusDto { @IsIn(['active','suspended','closed']) status!:string; }
 export class UpdateOrderStatusDto { @IsIn(['cancelled','rejected','fulfilled']) status!:string; }
 export class SaveCmsDto {
