@@ -392,3 +392,11 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Added `AI_STUDIO_HANDOFF.md` as the read-only import/integrity handoff for continued development.
 - No production deployment, secret change, main rewrite, rebase or destructive operation was performed.
 - CI for the new consolidation commits has not been claimed as verified by this checkpoint.
+
+
+## 2026-11-30 — Consolidation compatibility fixes
+
+- Static reconciliation of the consolidated API found two integration issues that would have prevented the imported platform-admin surface from compiling cleanly against the provider-engine base: DatabaseService lacked the required withAdminTransaction() boundary, and admin.dto.ts was missing IsEmail, IsInt and Min validator imports.
+- Added only the missing platform-admin transaction method to the existing provider-engine DatabaseService; the rest of the provider database implementation remains unchanged. Completed the admin DTO validator imports and removed an unused validator import immediately after review.
+- This is source-level reconciliation, not a claim that the branch was locally built or tested. Fresh CI for the current consolidated HEAD remains pending/unconfirmed through the available GitHub workflow/status lookup.
+- Preview state: the three web surfaces are present on aistudio-main (apps/web, apps/customer, apps/admin) with their Dockerfiles, proxy routing and API proxy routes. No live preview deployment has been created or claimed; visual/runtime verification still requires a non-production run environment.
