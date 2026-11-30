@@ -444,3 +444,14 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [x] Reuse the same normalization for broker and provisioner secret-mode assertions.
 - [ ] Confirm GitHub Actions CI on the resulting branch HEAD; source edits are not treated as executed tests.
 - [ ] Keep live Redpanda CLI/TLS/SCRAM/ACL/recovery, backup/restore, capacity, provider E2E, Redis outage and alert-delivery gates open until run against approved non-production infrastructure.
+
+## AI Studio consolidation
+
+- [x] Create a single consolidated development branch: `aistudio-main`.
+- [x] Preserve latest provider-engine implementation as the base.
+- [x] Add missing platform SaaS/admin/customer/public surface from the dedicated admin branch.
+- [x] Add platform-admin database migrations as `0020` and `0021` to avoid migration filename collisions.
+- [x] Add AI Studio read-only handoff/integrity instructions.
+- [ ] Fresh CI validation of the consolidated branch.
+- [ ] Runtime integration validation of the newly consolidated admin/customer/web/proxy surface.
+- [ ] Production release gates remain open as documented in `AI_STUDIO_HANDOFF.md`.
