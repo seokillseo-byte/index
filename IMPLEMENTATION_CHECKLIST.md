@@ -505,3 +505,6 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [ ] Run `docker compose config` using both infrastructure and workloads files with non-production env templates.
 - [ ] Build API, website, customer and admin images in CI; resolve any compiler or dependency errors found.
 - [ ] Run the full stack in non-production and verify healthchecks and browser routes.
+
+- [x] Include `aistudio-main` in the CI workflow's push branch filters.
+- [ ] Verify the CI run triggered by a subsequent push to `aistudio-main`; confirm Node, database and crawler jobs individually.
