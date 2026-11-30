@@ -482,3 +482,15 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [x] Add same-origin customer proxies for `auth/verify-email` and `auth/resend-verification`.
 - [ ] Confirm fresh CI on the latest aistudio-main commit.
 - [ ] Run registration → verification → login → workspace flow in non-production preview.
+
+
+## 2026-11-30 — Admin layout and public CMS listing reconciliation
+
+- [x] Prevent nested AdminShell rendering in advertiser, campaign, creative and ad-slot pages.
+- [x] Add an explicit withShell option to AdminActionDataPage for both standalone and embedded use.
+- [x] Connect public blog listing to the existing published CMS posts endpoint with an empty state.
+- [x] Review customer Projects, Backlinks, Ingestion, Integrations and Billing UI/API route contracts against their controllers/services.
+- [x] Review Admin customers, orders, CMS, advertisers, campaigns, creatives, slots, inquiries and audit route contracts against the admin controller.
+- [ ] Run typecheck/build/CI on the latest consolidated HEAD.
+- [ ] Run the website, customer, admin and API apps in non-production and verify browser navigation and authenticated actions.
+- [ ] Obtain a real preview URL from an approved non-production deployment; do not treat repository source or static screenshots as a live preview.
