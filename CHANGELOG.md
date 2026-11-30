@@ -508,3 +508,11 @@
 - Renumbered the imported platform-admin migrations to `0020` and `0021`.
 - Added `AI_STUDIO_HANDOFF.md` with import integrity rules and remaining release gates.
 - Fresh CI/runtime validation of the consolidated branch remains pending.
+
+
+## 2026-11-30 — Consolidation compatibility reconciliation
+
+- Fixed a real integration gap found during selective consolidation review: platform-admin services called DatabaseService.withAdminTransaction(), but the provider-engine base did not yet expose that method. Added the method as a narrowly scoped extension of the existing database service, preserving the provider-engine implementation and RLS transaction model.
+- Fixed missing IsEmail, IsInt and Min imports in apps/api/src/admin/admin.dto.ts; removed an unused validator import after review.
+- These changes are source-level reconciliation only. No local test, live runtime, deployment, credential or production validation is claimed.
+- The consolidated web/customer/admin surfaces remain available for non-production preview; a live preview deployment has not been created.
