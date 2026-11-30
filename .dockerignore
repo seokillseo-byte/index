@@ -1,0 +1,23 @@
+# Never send runtime credentials or operator-managed secret material to Docker builds
+.env
+.env.*
+!.env.example
+!.env.*.example
+secrets/
+**/secrets/
+
+# Exclude local state and generated artifacts
+.git/
+**/.git/
+node_modules/
+**/node_modules/
+.pnpm-store/
+**/.pnpm-store/
+.next/
+**/.next/
+dist/
+**/dist/
+coverage/
+**/coverage/
+*.log
+.DS_Store
