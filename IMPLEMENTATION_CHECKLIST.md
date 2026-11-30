@@ -494,3 +494,14 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [ ] Run typecheck/build/CI on the latest consolidated HEAD.
 - [ ] Run the website, customer, admin and API apps in non-production and verify browser navigation and authenticated actions.
 - [ ] Obtain a real preview URL from an approved non-production deployment; do not treat repository source or static screenshots as a live preview.
+
+
+## 2026-11-30 — Container build-context and workspace install audit
+
+- [x] Add root Docker build-context exclusions for runtime env files, secrets, local dependencies and generated artifacts.
+- [x] Remove frozen-lockfile install requirement from the three Next.js image builds because the consolidated repository currently has no root pnpm lockfile.
+- [x] Review Compose app/API healthcheck paths and external network naming against the infrastructure Compose project name.
+- [ ] Generate, review and commit the root `pnpm-lock.yaml`; restore `--frozen-lockfile` in every Dockerfile and CI before release.
+- [ ] Run `docker compose config` using both infrastructure and workloads files with non-production env templates.
+- [ ] Build API, website, customer and admin images in CI; resolve any compiler or dependency errors found.
+- [ ] Run the full stack in non-production and verify healthchecks and browser routes.
