@@ -547,3 +547,10 @@
 - Reviewed Compose healthcheck paths and workload network naming at source level; no Docker build or runtime test was performed.
 
 - Enabled push-triggered CI for `aistudio-main` using the existing test matrix; no workflow pass is claimed until GitHub reports the run result.
+
+
+## 2026-11-30 — Add controlled pnpm lockfile generation workflow
+
+- Added a manual GitHub Actions workflow that generates a root workspace lockfile with pnpm 9.15.4 / Node 22, validates frozen lockfile-only consistency, and uploads the candidate artifact for review.
+- The workflow is read-only and does not automatically commit dependency changes. It has not yet been dispatched; lockfile generation, dependency installation and app builds remain unverified.
+- Frozen Docker installs remain a follow-up after the reviewed lockfile is committed.
