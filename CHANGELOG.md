@@ -554,3 +554,9 @@
 - Added a manual GitHub Actions workflow that generates a root workspace lockfile with pnpm 9.15.4 / Node 22, validates frozen lockfile-only consistency, and uploads the candidate artifact for review.
 - The workflow is read-only and does not automatically commit dependency changes. It has not yet been dispatched; lockfile generation, dependency installation and app builds remain unverified.
 - Frozen Docker installs remain a follow-up after the reviewed lockfile is committed.
+
+
+## 2026-11-30 — Lockfile workflow guardrails
+
+- Added a bounded 20-minute job timeout, asserted the installed pnpm version is exactly 9.15.4, and required a non-empty generated lockfile before upload.
+- Workflow remains manual and read-only; no run/artifact, dependency install, app build or CI pass is claimed.
