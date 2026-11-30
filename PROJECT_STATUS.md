@@ -400,3 +400,10 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Added only the missing platform-admin transaction method to the existing provider-engine DatabaseService; the rest of the provider database implementation remains unchanged. Completed the admin DTO validator imports and removed an unused validator import immediately after review.
 - This is source-level reconciliation, not a claim that the branch was locally built or tested. Fresh CI for the current consolidated HEAD remains pending/unconfirmed through the available GitHub workflow/status lookup.
 - Preview state: the three web surfaces are present on aistudio-main (apps/web, apps/customer, apps/admin) with their Dockerfiles, proxy routing and API proxy routes. No live preview deployment has been created or claimed; visual/runtime verification still requires a non-production run environment.
+
+
+## 2026-11-30 — Preview coherence fixes
+
+- Replaced the stale admin/customer entry placeholders with functional dashboard entry screens using the already-existing platform-admin overview and customer billing-summary APIs.
+- Corrected the public homepage signup CTA so it points to the existing customer registration surface instead of the missing `/register` route on the public site.
+- These changes stay within the consolidated SaaS surface; no new product capability or external service was introduced. Live visual preview still requires running the stack in non-production.
