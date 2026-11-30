@@ -545,3 +545,5 @@
 - Added `.dockerignore` to keep environment credentials, secret directories and local/generated artifacts out of Docker build contexts.
 - Adjusted website, customer and admin image installs to avoid a guaranteed frozen-lockfile failure while the repository has no root pnpm lockfile. This is temporary; a reviewed lockfile and frozen installs remain a release requirement.
 - Reviewed Compose healthcheck paths and workload network naming at source level; no Docker build or runtime test was performed.
+
+- Enabled push-triggered CI for `aistudio-main` using the existing test matrix; no workflow pass is claimed until GitHub reports the run result.
