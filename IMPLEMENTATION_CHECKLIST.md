@@ -455,3 +455,13 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [ ] Fresh CI validation of the consolidated branch.
 - [ ] Runtime integration validation of the newly consolidated admin/customer/web/proxy surface.
 - [ ] Production release gates remain open as documented in `AI_STUDIO_HANDOFF.md`.
+
+
+## 2026-11-30 — Consolidation compatibility reconciliation
+
+- [x] Reconcile imported platform-admin code with the provider-engine DatabaseService without replacing the provider implementation.
+- [x] Add the required withAdminTransaction() RLS/admin transaction boundary to the existing database service.
+- [x] Complete missing class-validator imports in apps/api/src/admin/admin.dto.ts.
+- [ ] Confirm fresh CI on the current aistudio-main HEAD.
+- [ ] Run the consolidated API/web/customer/admin stack in non-production and verify the visual/runtime preview.
+- [ ] Keep production release gates unchanged; no deployment or secret changes.
