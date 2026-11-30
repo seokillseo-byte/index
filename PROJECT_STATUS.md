@@ -414,3 +414,12 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Found and corrected a real consolidation mismatch in customer registration: the provider-engine auth service requires email verification and intentionally returns no session tokens, while the imported customer registration route was still attempting to create access/refresh cookies and redirect directly into the workspace.
 - Registration now preserves the verification-required response and routes the customer to `/verify-email`. Added customer-side verification and resend proxies to the existing auth endpoints; no provider authentication implementation was replaced.
 - This keeps the existing verified-email security model intact and closes the registration flow gap exposed by route-level review.
+
+
+## 2026-11-30 — Admin layout and public CMS listing reconciliation
+
+- Route-level review found nested AdminShell rendering on advertiser, campaign, creative and ad-slot pages: each page already supplied the shell while AdminActionDataPage wrapped a second shell. Added an opt-out wrapper mode and enabled it for those embedded tables.
+- Connected the public blog index to the existing published CMS posts API, including empty-state behavior; it no longer displays a hard-coded disconnected placeholder.
+- Verified the customer project list returns an array as expected, backlink list returns the summary/items shape consumed by the UI, and customer/admin proxy allowlists and API route prefixes match the controllers reviewed.
+- This remains source-level inspection and targeted source correction. No local build, browser session, authenticated runtime, live provider call, or production deployment was performed.
+- Live preview remains unavailable from the current repository-only execution context. Configured non-production app entrypoints are public website on port 3000, admin on 3001, customer on 3002, API on 4000; Caddy maps the configured hostnames in the deployment stack.
