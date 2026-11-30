@@ -382,3 +382,13 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Simplified the secure Compose mock's secret-mode normalization into one shared helper. Integer YAML modes are formatted as four-digit octal; string modes are padded consistently. Removed an accidental repeated nested ternary from the broker secret-mount assertion and reused the same helper for provisioner assertions.
 - This is test-maintenance only; broker configuration, secret mappings, ACL policy and runtime behavior are unchanged.
 - GitHub source was reviewed on `feature/provider-job-engine`; the mock source was updated through the GitHub contents API. No local shell/test execution or live broker validation is claimed. CI for the resulting commit remains to be confirmed.
+
+## 2026-11-30 — AI Studio consolidation checkpoint
+
+- Created consolidated branch `aistudio-main` from provider-engine HEAD `c49087d422b8d4b35a32cb23d6e24cbad90c911f`.
+- Added the missing platform SaaS surface from `feature/admin-cms-saas-dashboards`: public web/customer/admin UI files, platform admin/billing/public API modules, proxy configuration and platform-admin bootstrap tooling.
+- Preserved the newer provider-engine, Redis throttling, authentication/MFA, backup and secure Redpanda implementation instead of overwriting them with older branch versions.
+- Renumbered the admin branch migrations to `0020_platform_admin_cms_ads.sql` and `0021_ad_event_idempotency.sql` because the consolidated branch already uses `0017`-`0019` for authentication security migrations.
+- Added `AI_STUDIO_HANDOFF.md` as the read-only import/integrity handoff for continued development.
+- No production deployment, secret change, main rewrite, rebase or destructive operation was performed.
+- CI for the new consolidation commits has not been claimed as verified by this checkpoint.
