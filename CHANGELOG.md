@@ -524,3 +524,10 @@
 - Wired the customer root route to the existing billing summary API so the workspace opens on real tenant usage/subscription metrics.
 - Fixed the public homepage signup CTA to target the existing customer registration surface rather than a missing public `/register` page.
 - No new product scope was added; this closes integration gaps exposed by the consolidation preview review.
+
+
+## 2026-11-30 — Authentication/UI flow reconciliation
+
+- Corrected customer registration to stop creating session cookies from a response that intentionally contains no access/refresh tokens until email verification is complete.
+- Added the customer email-verification page and same-origin API proxies for verification and resend verification.
+- This preserves the provider-engine email-verification security boundary and removes a runtime integration mismatch introduced by the SaaS UI consolidation.
