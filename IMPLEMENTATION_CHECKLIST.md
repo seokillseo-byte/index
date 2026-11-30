@@ -508,3 +508,13 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 
 - [x] Include `aistudio-main` in the CI workflow's push branch filters.
 - [ ] Verify the CI run triggered by a subsequent push to `aistudio-main`; confirm Node, database and crawler jobs individually.
+
+
+## 2026-11-30 — Lockfile generation workflow
+
+- [x] Add a manual GitHub Actions workflow pinned to pnpm 9.15.4 / Node 22 to generate the workspace lockfile candidate.
+- [x] Validate the generated candidate in frozen lockfile-only mode before artifact upload.
+- [x] Keep workflow permissions read-only; it does not auto-commit generated dependency changes.
+- [ ] Manually dispatch the workflow on `aistudio-main`, inspect and commit the resulting `pnpm-lock.yaml`.
+- [ ] Restore `--frozen-lockfile` in all Dockerfiles and CI after the lockfile is committed.
+- [ ] Confirm a fresh CI pass and build all application images.
