@@ -516,3 +516,11 @@
 - Fixed missing IsEmail, IsInt and Min imports in apps/api/src/admin/admin.dto.ts; removed an unused validator import after review.
 - These changes are source-level reconciliation only. No local test, live runtime, deployment, credential or production validation is claimed.
 - The consolidated web/customer/admin surfaces remain available for non-production preview; a live preview deployment has not been created.
+
+
+## 2026-11-30 — Preview coherence fixes
+
+- Wired the admin root route to the existing platform-admin overview API so the consolidated admin surface opens on a real dashboard instead of a stale pre-integration placeholder.
+- Wired the customer root route to the existing billing summary API so the workspace opens on real tenant usage/subscription metrics.
+- Fixed the public homepage signup CTA to target the existing customer registration surface rather than a missing public `/register` page.
+- No new product scope was added; this closes integration gaps exposed by the consolidation preview review.
