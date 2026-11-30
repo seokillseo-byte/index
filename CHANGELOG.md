@@ -538,3 +538,10 @@
 - Fixed duplicated nested admin navigation/layout on advertiser, campaign, creative and ad-slot pages by allowing action-data tables to render without a second AdminShell.
 - Replaced the disconnected public blog index placeholder with data from the existing published CMS posts API and a clear empty state.
 - Performed source-level API contract review across customer workspace, provider integration, billing, platform admin, CMS and ads routes. No local or live runtime test is claimed.
+
+
+## 2026-11-30 — Container build-context and workspace install audit
+
+- Added `.dockerignore` to keep environment credentials, secret directories and local/generated artifacts out of Docker build contexts.
+- Adjusted website, customer and admin image installs to avoid a guaranteed frozen-lockfile failure while the repository has no root pnpm lockfile. This is temporary; a reviewed lockfile and frozen installs remain a release requirement.
+- Reviewed Compose healthcheck paths and workload network naming at source level; no Docker build or runtime test was performed.
