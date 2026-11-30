@@ -435,3 +435,11 @@ Next: provision actual non-production certificates and secret files, bring up th
 - No preview runtime, browser test, Docker build, typecheck or CI pass is claimed.
 
 - Updated `.github/workflows/ci.yml` push branch filters to include `aistudio-main`, so future pushes to the consolidated branch trigger the existing Node/database/crawler CI jobs. The workflow trigger configuration is committed; execution result for the resulting HEAD is not yet verified.
+
+
+## 2026-11-30 — Reproducible pnpm lockfile generation path
+
+- Added a manually triggered GitHub Actions workflow using the repository-pinned pnpm 9.15.4 and Node 22 to generate a root workspace lockfile candidate from all workspace manifests.
+- The workflow performs a second lockfile-only install in frozen mode before uploading `pnpm-lock.yaml` as a short-lived artifact. It has read-only repository permissions and does not commit or modify the branch.
+- The workflow has been added to the branch but has not been dispatched. No lockfile artifact exists yet and no dependency resolution/build result is claimed.
+- After an operator runs it, review the artifact diff and commit the generated lockfile; only then restore frozen-lockfile installs in the web/customer/admin Dockerfiles and CI.
