@@ -407,3 +407,10 @@ Next: provision actual non-production certificates and secret files, bring up th
 - Replaced the stale admin/customer entry placeholders with functional dashboard entry screens using the already-existing platform-admin overview and customer billing-summary APIs.
 - Corrected the public homepage signup CTA so it points to the existing customer registration surface instead of the missing `/register` route on the public site.
 - These changes stay within the consolidated SaaS surface; no new product capability or external service was introduced. Live visual preview still requires running the stack in non-production.
+
+
+## 2026-11-30 — Authentication/UI flow reconciliation
+
+- Found and corrected a real consolidation mismatch in customer registration: the provider-engine auth service requires email verification and intentionally returns no session tokens, while the imported customer registration route was still attempting to create access/refresh cookies and redirect directly into the workspace.
+- Registration now preserves the verification-required response and routes the customer to `/verify-email`. Added customer-side verification and resend proxies to the existing auth endpoints; no provider authentication implementation was replaced.
+- This keeps the existing verified-email security model intact and closes the registration flow gap exposed by route-level review.
