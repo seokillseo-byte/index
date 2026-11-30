@@ -473,3 +473,12 @@ Google URL Inspection is inspection evidence, not an indexing request. Bing subm
 - [x] Replace stale customer entry placeholder with the existing workspace usage/billing summary dashboard.
 - [x] Fix public homepage signup CTA to the existing customer registration route.
 - [ ] Run the consolidated stack in non-production and verify the visual preview plus authenticated navigation.
+
+
+## 2026-11-30 — Authentication/UI flow reconciliation
+
+- [x] Align customer registration route with the provider auth contract requiring email verification before session creation.
+- [x] Add customer `/verify-email` screen with token verification and resend-verification flow.
+- [x] Add same-origin customer proxies for `auth/verify-email` and `auth/resend-verification`.
+- [ ] Confirm fresh CI on the latest aistudio-main commit.
+- [ ] Run registration → verification → login → workspace flow in non-production preview.
